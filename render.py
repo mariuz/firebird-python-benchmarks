@@ -75,8 +75,9 @@ def label(bench, key, text):
 def server_name(tag, bench):
     info = bench['drivers'].get(NATIVE, {}).get('info', {})
     sv = info.get('server_version') or ''
-    m = re.search(r'(\d+\.\d+\.\d+\.\d+)', sv)
-    return 'Firebird ' + (m.group(1) if m else (info.get('engine') or tag)) + (' (snapshot)' if 'snapshot' in tag else '')
+    m = re.search(r'\d+\.\d+\.\d+\.(\d+)', sv)   # "LI-V6.3.4.1812 Firebird 5.0": only the last number is the build
+    eng = info.get('engine') or tag
+    return 'Firebird ' + eng + ('.' + m.group(1) if m and info.get('engine') else '') + (' (snapshot)' if 'snapshot' in tag else '')
 
 
 out = []

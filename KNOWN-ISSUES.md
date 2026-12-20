@@ -126,6 +126,8 @@ These are observations from the benchmark, listed because someone may want to wo
 
 - firebird-driver spends most of a large fetch converting values in Python through ctypes; on Firebird 4 and
   newer the pure Python driver fetches rows faster.
+- `executemany()` with firebird-driver runs one statement per row; firebirdsql uses the batch API on Firebird 4
+  and newer and inserted 5,000 rows about fifteen times faster in the first run here.
 - firebirdsql does wire encryption in Python, which is where it loses most on large BLOB reads.
 - Small round trips cost firebirdsql two to three times what they cost the native driver.
 
