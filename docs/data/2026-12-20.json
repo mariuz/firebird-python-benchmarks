@@ -4,11 +4,12 @@
  "servers": {
   "3": {
    "bench": {
-    "when": "2026-12-20T16:08:39Z",
+    "when": "2026-12-20T18:36:32Z",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "cpus": 4,
     "params": {
+     "crypt": true,
      "runs": 5,
      "warmup": 1,
      "rows": 100000,
@@ -25,39 +26,39 @@
       },
       "tests": {
        "connect": {
-        "median": 6.36,
-        "min": 6.34,
-        "max": 6.43,
+        "median": 7.76,
+        "min": 7.73,
+        "max": 7.86,
         "runs": 5
        },
        "roundtrips": {
-        "median": 509.77,
-        "min": 507.1,
-        "max": 511.57,
+        "median": 586.28,
+        "min": 582.69,
+        "max": 600.36,
         "runs": 5
        },
        "fetch": {
-        "median": 1903.48,
-        "min": 1897.21,
-        "max": 1923.27,
+        "median": 2155.28,
+        "min": 2140.87,
+        "max": 2167.88,
         "runs": 5
        },
        "insert": {
-        "median": 1104.6,
-        "min": 1086.13,
-        "max": 1157.91,
+        "median": 1245.35,
+        "min": 1242.01,
+        "max": 1272.17,
         "runs": 5
        },
        "blob_write": {
-        "median": 1901.7,
-        "min": 1896.62,
-        "max": 2027.44,
+        "median": 2033.55,
+        "min": 2028.84,
+        "max": 2043.2,
         "runs": 5
        },
        "blob_read": {
-        "median": 1715.17,
-        "min": 1702.97,
-        "max": 1721.91,
+        "median": 1843.57,
+        "min": 1841.63,
+        "max": 1846.34,
         "runs": 5
        }
       }
@@ -71,47 +72,155 @@
       },
       "tests": {
        "connect": {
-        "median": 6.97,
-        "min": 6.81,
-        "max": 7.02,
+        "median": 8.22,
+        "min": 8.13,
+        "max": 8.46,
         "runs": 5
        },
        "roundtrips": {
-        "median": 136.11,
-        "min": 128.84,
-        "max": 150.4,
+        "median": 152.98,
+        "min": 146.18,
+        "max": 158.02,
         "runs": 5
        },
        "fetch": {
-        "median": 1682.05,
-        "min": 1662.59,
-        "max": 1714.44,
+        "median": 2130.59,
+        "min": 2077.77,
+        "max": 2162.75,
         "runs": 5
        },
        "insert": {
-        "median": 1504.8,
-        "min": 1464.97,
-        "max": 1574.69,
+        "median": 1696.82,
+        "min": 1664.77,
+        "max": 1709.39,
         "runs": 5
        },
        "blob_write": {
-        "median": 201.94,
-        "min": 192.52,
-        "max": 212.8,
+        "median": 186.08,
+        "min": 176.71,
+        "max": 190.53,
         "runs": 5
        },
        "blob_read": {
-        "median": 68.71,
-        "min": 65.67,
-        "max": 72.28,
+        "median": 81.31,
+        "min": 78.44,
+        "max": 83.78,
         "runs": 5
        }
       }
      }
     }
    },
+   "bench_plain": {
+    "when": "2026-12-20T18:37:46Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": false,
+     "runs": 3,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "3.0.14",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 7.53,
+        "min": 7.42,
+        "max": 7.54,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 435.81,
+        "min": 433.87,
+        "max": 443.95,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 1045.31,
+        "min": 1039.83,
+        "max": 1050.15,
+        "runs": 3
+       },
+       "insert": {
+        "median": 996.37,
+        "min": 992.93,
+        "max": 1004.49,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 205.25,
+        "min": 199.26,
+        "max": 212.76,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 59.97,
+        "min": 57.06,
+        "max": 61.1,
+        "runs": 3
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "3.0.14",
+       "wire_crypt": null,
+       "server_version": "LI-V6.3.14.33856 Firebird 3.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 9.45,
+        "min": 9.43,
+        "max": 9.54,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 147.31,
+        "min": 146.54,
+        "max": 156.54,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 2035.47,
+        "min": 2010.03,
+        "max": 2126.16,
+        "runs": 3
+       },
+       "insert": {
+        "median": 1673.91,
+        "min": 1671.91,
+        "max": 1679.61,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 132.1,
+        "min": 121.38,
+        "max": 136.31,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 33.52,
+        "min": 33.49,
+        "max": 33.88,
+        "runs": 3
+       }
+      }
+     }
+    }
+   },
    "tpcc": {
-    "when": "2026-12-20T16:09:45Z",
+    "when": "2026-12-20T18:38:15Z",
     "python": "3.12.16",
     "params": {
      "seconds": 30,
@@ -127,70 +236,70 @@
      "firebirdsql": {
       "version": "1.5.1",
       "seconds": 30.0,
-      "transactions": 2453,
-      "rollbacks": 9,
-      "tpm": 4906,
-      "new_orders_per_minute": 2314,
+      "transactions": 3100,
+      "rollbacks": 17,
+      "tpm": 6200,
+      "new_orders_per_minute": 2870,
       "tx": {
        "new_order": {
-        "count": 1157,
-        "median": 15.31,
-        "p95": 45.42
+        "count": 1435,
+        "median": 15.67,
+        "p95": 21.78
        },
        "payment": {
-        "count": 1010,
-        "median": 3.11,
-        "p95": 3.86
+        "count": 1305,
+        "median": 3.31,
+        "p95": 3.71
        },
        "order_status": {
-        "count": 100,
-        "median": 1.74,
-        "p95": 2.03
+        "count": 122,
+        "median": 2.0,
+        "p95": 2.25
        },
        "delivery": {
-        "count": 97,
-        "median": 21.97,
-        "p95": 80.64
+        "count": 118,
+        "median": 23.29,
+        "p95": 24.26
        },
        "stock_level": {
-        "count": 89,
-        "median": 1.53,
-        "p95": 1.72
+        "count": 120,
+        "median": 1.72,
+        "p95": 1.9
        }
       }
      },
      "firebird-driver": {
       "version": "2.1.2",
       "seconds": 30.0,
-      "transactions": 2889,
-      "rollbacks": 14,
-      "tpm": 5777,
-      "new_orders_per_minute": 2696,
+      "transactions": 2641,
+      "rollbacks": 12,
+      "tpm": 5282,
+      "new_orders_per_minute": 2472,
       "tx": {
        "new_order": {
-        "count": 1348,
-        "median": 16.58,
-        "p95": 23.35
+        "count": 1236,
+        "median": 18.51,
+        "p95": 25.88
        },
        "payment": {
-        "count": 1197,
-        "median": 3.35,
-        "p95": 3.91
+        "count": 1090,
+        "median": 3.73,
+        "p95": 4.19
        },
        "order_status": {
-        "count": 115,
-        "median": 1.81,
-        "p95": 2.12
+        "count": 107,
+        "median": 2.06,
+        "p95": 2.42
        },
        "delivery": {
-        "count": 115,
-        "median": 23.44,
-        "p95": 34.41
+        "count": 101,
+        "median": 26.25,
+        "p95": 28.9
        },
        "stock_level": {
-        "count": 114,
-        "median": 1.52,
-        "p95": 1.7
+        "count": 107,
+        "median": 1.75,
+        "p95": 1.96
        }
       }
      }
@@ -199,11 +308,12 @@
   },
   "4": {
    "bench": {
-    "when": "2026-12-20T16:10:59Z",
+    "when": "2026-12-20T18:39:28Z",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "cpus": 4,
     "params": {
+     "crypt": true,
      "runs": 5,
      "warmup": 1,
      "rows": 100000,
@@ -220,39 +330,39 @@
       },
       "tests": {
        "connect": {
-        "median": 7.61,
-        "min": 7.56,
-        "max": 7.64,
+        "median": 9.98,
+        "min": 9.81,
+        "max": 10.27,
         "runs": 5
        },
        "roundtrips": {
-        "median": 458.87,
-        "min": 454.83,
-        "max": 461.53,
+        "median": 523.07,
+        "min": 520.38,
+        "max": 531.27,
         "runs": 5
        },
        "fetch": {
-        "median": 1174.57,
-        "min": 1170.2,
-        "max": 1193.69,
+        "median": 1420.97,
+        "min": 1411.34,
+        "max": 1484.73,
         "runs": 5
        },
        "insert": {
-        "median": 121.9,
-        "min": 106.77,
-        "max": 166.52,
+        "median": 121.83,
+        "min": 121.33,
+        "max": 121.96,
         "runs": 5
        },
        "blob_write": {
-        "median": 700.33,
-        "min": 683.4,
-        "max": 766.17,
+        "median": 706.2,
+        "min": 692.52,
+        "max": 727.44,
         "runs": 5
        },
        "blob_read": {
-        "median": 482.81,
-        "min": 479.29,
-        "max": 504.16,
+        "median": 614.41,
+        "min": 610.03,
+        "max": 639.78,
         "runs": 5
        }
       }
@@ -266,47 +376,155 @@
       },
       "tests": {
        "connect": {
-        "median": 6.57,
-        "min": 6.5,
-        "max": 6.7,
+        "median": 9.03,
+        "min": 8.82,
+        "max": 9.54,
         "runs": 5
        },
        "roundtrips": {
-        "median": 140.23,
-        "min": 127.25,
-        "max": 145.88,
+        "median": 148.78,
+        "min": 146.68,
+        "max": 161.2,
         "runs": 5
        },
        "fetch": {
-        "median": 1671.75,
-        "min": 1669.01,
-        "max": 1682.06,
+        "median": 2077.18,
+        "min": 2040.42,
+        "max": 2111.73,
         "runs": 5
        },
        "insert": {
-        "median": 1460.01,
-        "min": 1451.88,
-        "max": 1496.63,
+        "median": 1702.38,
+        "min": 1697.02,
+        "max": 1725.47,
         "runs": 5
        },
        "blob_write": {
-        "median": 196.63,
-        "min": 193.73,
-        "max": 202.97,
+        "median": 185.65,
+        "min": 181.97,
+        "max": 192.02,
         "runs": 5
        },
        "blob_read": {
-        "median": 68.91,
-        "min": 65.67,
-        "max": 72.52,
+        "median": 83.96,
+        "min": 77.37,
+        "max": 89.98,
         "runs": 5
        }
       }
      }
     }
    },
+   "bench_plain": {
+    "when": "2026-12-20T18:40:15Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": false,
+     "runs": 3,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "4.0.7",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 8.63,
+        "min": 8.41,
+        "max": 8.71,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 441.15,
+        "min": 437.17,
+        "max": 443.66,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 1060.93,
+        "min": 1058.14,
+        "max": 1078.68,
+        "runs": 3
+       },
+       "insert": {
+        "median": 102.02,
+        "min": 101.59,
+        "max": 102.89,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 208.77,
+        "min": 208.09,
+        "max": 218.73,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 64.87,
+        "min": 61.81,
+        "max": 64.9,
+        "runs": 3
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "4.0.7",
+       "wire_crypt": null,
+       "server_version": "LI-V6.3.7.3271 Firebird 4.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 8.14,
+        "min": 8.13,
+        "max": 8.25,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 141.73,
+        "min": 139.49,
+        "max": 149.49,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 2049.57,
+        "min": 2023.76,
+        "max": 2119.02,
+        "runs": 3
+       },
+       "insert": {
+        "median": 1672.38,
+        "min": 1646.2,
+        "max": 1674.05,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 120.83,
+        "min": 117.91,
+        "max": 123.29,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 39.32,
+        "min": 39.14,
+        "max": 40.45,
+        "runs": 3
+       }
+      }
+     }
+    }
+   },
    "tpcc": {
-    "when": "2026-12-20T16:11:39Z",
+    "when": "2026-12-20T18:40:40Z",
     "python": "3.12.16",
     "params": {
      "seconds": 30,
@@ -321,71 +539,71 @@
     "drivers": {
      "firebirdsql": {
       "version": "1.5.1",
-      "seconds": 30.0,
-      "transactions": 3252,
-      "rollbacks": 19,
-      "tpm": 6503,
-      "new_orders_per_minute": 2996,
+      "seconds": 30.01,
+      "transactions": 3234,
+      "rollbacks": 18,
+      "tpm": 6465,
+      "new_orders_per_minute": 2979,
       "tx": {
        "new_order": {
-        "count": 1498,
-        "median": 13.98,
-        "p95": 19.96
+        "count": 1490,
+        "median": 15.03,
+        "p95": 20.86
        },
        "payment": {
-        "count": 1381,
-        "median": 2.94,
-        "p95": 3.99
+        "count": 1371,
+        "median": 3.18,
+        "p95": 3.77
        },
        "order_status": {
-        "count": 128,
-        "median": 1.62,
-        "p95": 1.98
+        "count": 125,
+        "median": 1.84,
+        "p95": 2.33
        },
        "delivery": {
-        "count": 121,
-        "median": 20.1,
-        "p95": 24.82
+        "count": 122,
+        "median": 22.15,
+        "p95": 23.42
        },
        "stock_level": {
-        "count": 124,
-        "median": 1.46,
-        "p95": 1.69
+        "count": 126,
+        "median": 1.66,
+        "p95": 1.95
        }
       }
      },
      "firebird-driver": {
       "version": "2.1.2",
-      "seconds": 30.0,
-      "transactions": 2859,
-      "rollbacks": 14,
-      "tpm": 5718,
-      "new_orders_per_minute": 2666,
+      "seconds": 30.02,
+      "transactions": 2575,
+      "rollbacks": 9,
+      "tpm": 5147,
+      "new_orders_per_minute": 2421,
       "tx": {
        "new_order": {
-        "count": 1333,
-        "median": 16.75,
-        "p95": 23.91
+        "count": 1211,
+        "median": 18.94,
+        "p95": 26.6
        },
        "payment": {
-        "count": 1190,
-        "median": 3.34,
-        "p95": 4.0
+        "count": 1056,
+        "median": 3.77,
+        "p95": 4.26
        },
        "order_status": {
-        "count": 115,
-        "median": 1.79,
-        "p95": 2.04
+        "count": 106,
+        "median": 2.11,
+        "p95": 2.51
        },
        "delivery": {
-        "count": 109,
-        "median": 23.54,
-        "p95": 28.39
+        "count": 100,
+        "median": 26.64,
+        "p95": 28.31
        },
        "stock_level": {
-        "count": 112,
-        "median": 1.48,
-        "p95": 1.61
+        "count": 102,
+        "median": 1.79,
+        "p95": 1.98
        }
       }
      }
@@ -704,11 +922,12 @@
   },
   "5": {
    "bench": {
-    "when": "2026-12-20T16:12:53Z",
+    "when": "2026-12-20T18:41:54Z",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "cpus": 4,
     "params": {
+     "crypt": true,
      "runs": 5,
      "warmup": 1,
      "rows": 100000,
@@ -725,39 +944,39 @@
       },
       "tests": {
        "connect": {
-        "median": 7.6,
-        "min": 7.5,
-        "max": 7.66,
+        "median": 9.92,
+        "min": 9.73,
+        "max": 10.32,
         "runs": 5
        },
        "roundtrips": {
-        "median": 409.47,
-        "min": 407.9,
-        "max": 410.85,
+        "median": 475.18,
+        "min": 470.16,
+        "max": 484.32,
         "runs": 5
        },
        "fetch": {
-        "median": 1152.0,
-        "min": 1148.85,
-        "max": 1184.8,
+        "median": 1426.07,
+        "min": 1409.21,
+        "max": 1487.52,
         "runs": 5
        },
        "insert": {
-        "median": 104.19,
-        "min": 103.43,
-        "max": 106.4,
+        "median": 121.47,
+        "min": 119.29,
+        "max": 121.64,
         "runs": 5
        },
        "blob_write": {
-        "median": 651.58,
-        "min": 613.96,
-        "max": 864.55,
+        "median": 716.51,
+        "min": 701.9,
+        "max": 721.91,
         "runs": 5
        },
        "blob_read": {
-        "median": 480.9,
-        "min": 478.33,
-        "max": 501.03,
+        "median": 614.68,
+        "min": 609.23,
+        "max": 643.0,
         "runs": 5
        }
       }
@@ -771,47 +990,155 @@
       },
       "tests": {
        "connect": {
-        "median": 6.49,
-        "min": 6.43,
-        "max": 6.7,
+        "median": 8.03,
+        "min": 8.0,
+        "max": 8.34,
         "runs": 5
        },
        "roundtrips": {
-        "median": 135.82,
-        "min": 129.47,
-        "max": 143.49,
+        "median": 151.45,
+        "min": 148.8,
+        "max": 157.75,
         "runs": 5
        },
        "fetch": {
-        "median": 1630.07,
-        "min": 1619.6,
-        "max": 1664.65,
+        "median": 2092.23,
+        "min": 2055.31,
+        "max": 2125.81,
         "runs": 5
        },
        "insert": {
-        "median": 1449.45,
-        "min": 1433.51,
-        "max": 1479.74,
+        "median": 1692.79,
+        "min": 1674.34,
+        "max": 1694.53,
         "runs": 5
        },
        "blob_write": {
-        "median": 228.03,
-        "min": 193.88,
-        "max": 541.28,
+        "median": 180.61,
+        "min": 168.75,
+        "max": 182.29,
         "runs": 5
        },
        "blob_read": {
-        "median": 68.04,
-        "min": 65.9,
-        "max": 85.92,
+        "median": 78.2,
+        "min": 77.19,
+        "max": 82.8,
         "runs": 5
        }
       }
      }
     }
    },
+   "bench_plain": {
+    "when": "2026-12-20T18:42:40Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": false,
+     "runs": 3,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "5.0.4",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 8.38,
+        "min": 8.34,
+        "max": 8.55,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 395.54,
+        "min": 393.65,
+        "max": 402.14,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 1053.42,
+        "min": 1052.48,
+        "max": 1054.69,
+        "runs": 3
+       },
+       "insert": {
+        "median": 99.75,
+        "min": 97.8,
+        "max": 99.99,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 204.98,
+        "min": 197.7,
+        "max": 211.16,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 55.78,
+        "min": 55.04,
+        "max": 59.84,
+        "runs": 3
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "5.0.4",
+       "wire_crypt": null,
+       "server_version": "LI-V6.3.4.1812 Firebird 5.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 8.16,
+        "min": 8.1,
+        "max": 8.28,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 148.12,
+        "min": 144.85,
+        "max": 150.95,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 2134.18,
+        "min": 2121.89,
+        "max": 2144.89,
+        "runs": 3
+       },
+       "insert": {
+        "median": 1692.7,
+        "min": 1670.84,
+        "max": 1723.97,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 134.58,
+        "min": 127.11,
+        "max": 137.4,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 32.33,
+        "min": 31.41,
+        "max": 33.4,
+        "runs": 3
+       }
+      }
+     }
+    }
+   },
    "tpcc": {
-    "when": "2026-12-20T16:13:33Z",
+    "when": "2026-12-20T18:43:05Z",
     "python": "3.12.16",
     "params": {
      "seconds": 30,
@@ -827,70 +1154,70 @@
      "firebirdsql": {
       "version": "1.5.1",
       "seconds": 30.01,
-      "transactions": 3174,
-      "rollbacks": 17,
-      "tpm": 6347,
-      "new_orders_per_minute": 2923,
+      "transactions": 3260,
+      "rollbacks": 19,
+      "tpm": 6518,
+      "new_orders_per_minute": 2999,
       "tx": {
        "new_order": {
-        "count": 1462,
-        "median": 13.91,
-        "p95": 20.29
+        "count": 1500,
+        "median": 14.96,
+        "p95": 20.89
        },
        "payment": {
-        "count": 1347,
-        "median": 2.91,
-        "p95": 3.51
+        "count": 1384,
+        "median": 3.17,
+        "p95": 3.73
        },
        "order_status": {
-        "count": 123,
-        "median": 1.62,
-        "p95": 1.97
+        "count": 128,
+        "median": 1.81,
+        "p95": 2.25
        },
        "delivery": {
-        "count": 120,
-        "median": 20.28,
-        "p95": 40.78
+        "count": 122,
+        "median": 22.13,
+        "p95": 23.08
        },
        "stock_level": {
-        "count": 122,
-        "median": 1.48,
-        "p95": 1.71
+        "count": 126,
+        "median": 1.67,
+        "p95": 1.95
        }
       }
      },
      "firebird-driver": {
       "version": "2.1.2",
-      "seconds": 30.0,
-      "transactions": 2824,
-      "rollbacks": 13,
-      "tpm": 5648,
-      "new_orders_per_minute": 2652,
+      "seconds": 30.01,
+      "transactions": 2601,
+      "rollbacks": 11,
+      "tpm": 5200,
+      "new_orders_per_minute": 2447,
       "tx": {
        "new_order": {
-        "count": 1326,
-        "median": 16.87,
-        "p95": 23.88
+        "count": 1224,
+        "median": 18.73,
+        "p95": 26.29
        },
        "payment": {
-        "count": 1164,
-        "median": 3.39,
-        "p95": 3.87
+        "count": 1068,
+        "median": 3.75,
+        "p95": 4.23
        },
        "order_status": {
-        "count": 112,
-        "median": 1.81,
-        "p95": 2.12
+        "count": 106,
+        "median": 2.08,
+        "p95": 2.44
        },
        "delivery": {
-        "count": 109,
-        "median": 23.85,
-        "p95": 29.92
+        "count": 100,
+        "median": 26.57,
+        "p95": 28.56
        },
        "stock_level": {
-        "count": 113,
-        "median": 1.53,
-        "p95": 1.75
+        "count": 103,
+        "median": 1.81,
+        "p95": 2.02
        }
       }
      }
@@ -1209,11 +1536,12 @@
   },
   "6-snapshot": {
    "bench": {
-    "when": "2026-12-20T16:14:51Z",
+    "when": "2026-12-20T18:44:21Z",
     "python": "3.12.16",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "cpus": 4,
     "params": {
+     "crypt": true,
      "runs": 5,
      "warmup": 1,
      "rows": 100000,
@@ -1230,39 +1558,39 @@
       },
       "tests": {
        "connect": {
-        "median": 6.53,
-        "min": 6.47,
-        "max": 6.59,
+        "median": 8.18,
+        "min": 8.0,
+        "max": 8.57,
         "runs": 5
        },
        "roundtrips": {
-        "median": 412.77,
-        "min": 411.88,
-        "max": 413.48,
+        "median": 478.96,
+        "min": 477.72,
+        "max": 492.47,
         "runs": 5
        },
        "fetch": {
-        "median": 1153.88,
-        "min": 1148.07,
-        "max": 1159.51,
+        "median": 1416.29,
+        "min": 1411.56,
+        "max": 1422.04,
         "runs": 5
        },
        "insert": {
-        "median": 111.54,
-        "min": 110.19,
-        "max": 112.38,
+        "median": 126.73,
+        "min": 124.97,
+        "max": 127.89,
         "runs": 5
        },
        "blob_write": {
-        "median": 723.14,
-        "min": 712.32,
-        "max": 730.65,
+        "median": 831.06,
+        "min": 805.18,
+        "max": 849.14,
         "runs": 5
        },
        "blob_read": {
-        "median": 474.55,
-        "min": 470.12,
-        "max": 493.83,
+        "median": 616.44,
+        "min": 610.86,
+        "max": 653.9,
         "runs": 5
        }
       }
@@ -1276,47 +1604,155 @@
       },
       "tests": {
        "connect": {
-        "median": 5.43,
-        "min": 5.41,
-        "max": 5.6,
+        "median": 6.83,
+        "min": 6.72,
+        "max": 7.08,
         "runs": 5
        },
        "roundtrips": {
-        "median": 136.0,
-        "min": 131.38,
-        "max": 139.81,
+        "median": 155.08,
+        "min": 142.65,
+        "max": 161.23,
         "runs": 5
        },
        "fetch": {
-        "median": 1623.6,
-        "min": 1607.84,
-        "max": 1671.73,
+        "median": 2113.18,
+        "min": 2012.94,
+        "max": 2140.85,
         "runs": 5
        },
        "insert": {
-        "median": 1453.4,
-        "min": 1426.09,
-        "max": 1466.92,
+        "median": 1700.57,
+        "min": 1698.17,
+        "max": 1719.68,
         "runs": 5
        },
        "blob_write": {
-        "median": 399.58,
-        "min": 383.79,
-        "max": 423.26,
+        "median": 394.84,
+        "min": 353.04,
+        "max": 410.12,
         "runs": 5
        },
        "blob_read": {
-        "median": 70.04,
-        "min": 66.83,
-        "max": 72.82,
+        "median": 80.3,
+        "min": 78.08,
+        "max": 80.93,
         "runs": 5
        }
       }
      }
     }
    },
+   "bench_plain": {
+    "when": "2026-12-20T18:45:09Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": false,
+     "runs": 3,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "6.0.0",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 7.23,
+        "min": 7.15,
+        "max": 7.4,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 403.36,
+        "min": 399.42,
+        "max": 405.04,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 1079.24,
+        "min": 1067.69,
+        "max": 1087.97,
+        "runs": 3
+       },
+       "insert": {
+        "median": 103.83,
+        "min": 102.69,
+        "max": 104.24,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 282.02,
+        "min": 272.41,
+        "max": 286.63,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 48.69,
+        "min": 48.45,
+        "max": 55.54,
+        "runs": 3
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "6.0.0",
+       "wire_crypt": null,
+       "server_version": "LI-T6.3.0.2610 Firebird 6.0 ab8ca77"
+      },
+      "tests": {
+       "connect": {
+        "median": 6.69,
+        "min": 6.67,
+        "max": 6.84,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 147.77,
+        "min": 144.72,
+        "max": 152.34,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 2107.47,
+        "min": 2048.26,
+        "max": 2126.15,
+        "runs": 3
+       },
+       "insert": {
+        "median": 1692.24,
+        "min": 1687.33,
+        "max": 1708.75,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 309.99,
+        "min": 302.26,
+        "max": 311.56,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 35.26,
+        "min": 34.53,
+        "max": 35.8,
+        "runs": 3
+       }
+      }
+     }
+    }
+   },
    "tpcc": {
-    "when": "2026-12-20T16:15:32Z",
+    "when": "2026-12-20T18:45:36Z",
     "python": "3.12.16",
     "params": {
      "seconds": 30,
@@ -1331,71 +1767,71 @@
     "drivers": {
      "firebirdsql": {
       "version": "1.5.1",
-      "seconds": 30.0,
-      "transactions": 3253,
-      "rollbacks": 19,
-      "tpm": 6505,
-      "new_orders_per_minute": 2998,
+      "seconds": 30.01,
+      "transactions": 3207,
+      "rollbacks": 17,
+      "tpm": 6413,
+      "new_orders_per_minute": 2955,
       "tx": {
        "new_order": {
-        "count": 1499,
-        "median": 13.8,
-        "p95": 19.64
+        "count": 1478,
+        "median": 15.13,
+        "p95": 21.05
        },
        "payment": {
-        "count": 1381,
-        "median": 2.96,
-        "p95": 3.67
+        "count": 1357,
+        "median": 3.24,
+        "p95": 3.82
        },
        "order_status": {
-        "count": 127,
-        "median": 1.64,
-        "p95": 2.05
+        "count": 125,
+        "median": 1.86,
+        "p95": 2.29
        },
        "delivery": {
-        "count": 121,
-        "median": 19.95,
-        "p95": 22.31
+        "count": 123,
+        "median": 22.2,
+        "p95": 23.42
        },
        "stock_level": {
-        "count": 125,
-        "median": 1.48,
-        "p95": 1.75
+        "count": 124,
+        "median": 1.68,
+        "p95": 1.91
        }
       }
      },
      "firebird-driver": {
       "version": "2.1.2",
-      "seconds": 30.0,
-      "transactions": 2828,
-      "rollbacks": 13,
-      "tpm": 5656,
-      "new_orders_per_minute": 2644,
+      "seconds": 30.01,
+      "transactions": 2580,
+      "rollbacks": 9,
+      "tpm": 5158,
+      "new_orders_per_minute": 2427,
       "tx": {
        "new_order": {
-        "count": 1322,
-        "median": 16.77,
-        "p95": 23.73
+        "count": 1214,
+        "median": 18.88,
+        "p95": 26.48
        },
        "payment": {
-        "count": 1171,
-        "median": 3.39,
-        "p95": 3.91
+        "count": 1058,
+        "median": 3.79,
+        "p95": 4.28
        },
        "order_status": {
-        "count": 112,
-        "median": 1.8,
-        "p95": 2.18
+        "count": 106,
+        "median": 2.12,
+        "p95": 2.64
        },
        "delivery": {
-        "count": 113,
-        "median": 23.85,
-        "p95": 31.86
+        "count": 100,
+        "median": 26.5,
+        "p95": 28.92
        },
        "stock_level": {
-        "count": 110,
-        "median": 1.55,
-        "p95": 1.71
+        "count": 102,
+        "median": 1.77,
+        "p95": 2.06
        }
       }
      }
