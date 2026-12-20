@@ -1,0 +1,107 @@
+# Firebird Python driver benchmarks
+
+A weekly speed benchmark and a short list of compatibility checks for the two Python drivers of
+[Firebird](https://firebirdsql.org/):
+
+- [firebirdsql](https://github.com/nakagami/pyfirebirdsql) — pure Python, speaks the wire protocol itself;
+- [firebird-driver](https://github.com/FirebirdSQL/python3-driver) — the official driver, calls the `fbclient` library.
+
+**Results: <https://mariuz.github.io/firebird-python-benchmarks/>**
+
+Both drivers are installed from PyPI at their latest release and run against the official Docker images of
+Firebird 3, 4, 5 and the Firebird 6 snapshot. A GitHub Action runs everything every Monday and publishes the page.
+
+- [KNOWN-ISSUES.md](KNOWN-ISSUES.md): what the checks found that needs fixing upstream.
+- [ROADMAP.md](ROADMAP.md): what this project should do next.
+
+## Run it yourself
+
+You need Linux on x86-64 (WSL works), Docker, and Python 3.10 or newer with `venv`.
+
+```bash
+git clone https://github.com/mariuz/firebird-python-benchmarks
+cd firebird-python-benchmarks
+./run.sh
+```
+
+`run.sh` does the following:
+
+1. makes `.venv` and installs the newest `firebirdsql` and `firebird-driver`;
+2. copies the `fbclient` library out of the `firebirdsql/firebird:5` image into `client/` (firebird-driver needs it);
+3. for each server: pulls the image, starts it on `127.0.0.1:13060`, runs `bench.py` and `checks.py`, removes the container;
+4. writes `docs/data/<date>.json` and rebuilds `docs/index.html`.
+
+A full run takes about 15 minutes. Options are environment variables:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `SERVERS` | `3 4 5 6-snapshot` | tags of [`firebirdsql/firebird`](https://hub.docker.com/r/firebirdsql/firebird) to test |
+| `PORT` | `13060` | local port the server is published on |
+| `CLIENT_TAG` | `5` | image the `fbclient` library is copied from |
+| `BENCH_ARGS` | | extra arguments for `bench.py`, for example `--runs 3 --rows 20000` |
+
+```bash
+SERVERS="5 6-snapshot" BENCH_ARGS="--runs 3" ./run.sh     # a quicker run
+```
+
+### Against your own server
+
+Both scripts can be used alone against any server you can reach. The test databases are created in `--dbdir`
+on the server and dropped afterwards.
+
+```bash
+pip install -r requirements.txt
+python bench.py --host 127.0.0.1 --port 3050 --password masterkey --dbdir /tmp --json result.json
+python checks.py 3050 -            # port, fbclient library ("-" for the system one)
+```
+
+`checks.py` connects to `127.0.0.1` as `SYSDBA` / `masterkey` and creates its databases in `/var/lib/firebird/data`;
+edit the top of the file for anything else.
+
+## What is measured
+
+Each driver is used directly through its DB-API, with one connection and one cursor. Each test runs once to
+warm up and then five times; the page shows the median in milliseconds.
+
+| Test | What it does |
+|---|---|
+| connect and detach | open a connection to an existing database and close it |
+| 1,000 round trips | `select 1 from rdb$database`, execute and fetch, a thousand times |
+| fetch 100,000 rows | `fetchall()` of five columns: integer, varchar, bigint, double, timestamp |
+| insert 5,000 rows | `executemany()` with five parameters, then commit |
+| BLOB write, 10 MB | one binary BLOB as a parameter, then commit |
+| BLOB read, 10 MB | select it and read it whole |
+
+The rows to fetch are generated on the server, so preparing them costs both drivers the same.
+
+## What it does not tell you
+
+- **No network.** Server and drivers share one machine and talk over loopback. Real latency changes the picture,
+  most of all for tests with many round trips.
+- **Shared runners.** GitHub's virtual machines are noisy. Compare the two columns of one run, not this week's
+  milliseconds with last week's.
+- **One workload each.** Six small tests are not your application.
+- **Defaults only.** Wire encryption is on, compression is off, nothing is tuned on either side.
+- **The Firebird 6 server is a snapshot**, a different build every week, and neither driver states that it supports it.
+- **The checks are not a test suite.** They are a list of things that were tried, kept because they found something.
+
+## Files
+
+| File | |
+|---|---|
+| `bench.py` | the speed benchmark |
+| `checks.py` | the compatibility checks |
+| `render.py` | collects a run and writes the page |
+| `run.sh` | runs all of it |
+| `.github/workflows/benchmark.yml` | the weekly run |
+| `docs/` | the published page; `docs/data/` has one JSON file per run |
+
+## Background
+
+The benchmark started as a chapter of the picture book
+[Firebird and Python in 2026](https://mariuz.github.io/firebird-python-2026/), which used the benchmark script of
+[fbadmin](https://github.com/mariuz/fbadmin). This project measures the drivers directly, without fbadmin's
+connection layer, so its numbers differ from the book's.
+
+This is an independent project, not affiliated with the Firebird Project or with the maintainers of either driver.
+The scripts and texts were written with AI assistance. MIT licence.

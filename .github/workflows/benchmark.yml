@@ -1,0 +1,39 @@
+name: Benchmark
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'      # every Monday, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run the benchmark and the checks
+        run: ./run.sh
+      - name: Keep the output of the checks
+        uses: actions/upload-artifact@v4
+        with:
+          name: work
+          path: work/
+      - name: Publish the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet && exit 0
+          git commit -m "Results of $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

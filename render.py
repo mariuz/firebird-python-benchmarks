@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Collects one run into docs/data/<date>.json and writes docs/index.html from all the runs kept there.
+
+    python render.py --collect work     after run.sh has filled work/
+    python render.py                    only rebuild the page
+"""
+import argparse, datetime, glob, html, json, os, re
+
+REPO = 'https://github.com/mariuz/firebird-python-benchmarks'
+TESTS = [('connect', 'connect and detach'), ('roundtrips', '{roundtrips:,} round trips'), ('fetch', 'fetch {rows:,} rows'),
+         ('insert', 'insert {inserts:,} rows'), ('blob_write', 'BLOB write, {blob_mb} MB'), ('blob_read', 'BLOB read, {blob_mb} MB')]
+PURE, NATIVE = 'firebirdsql', 'firebird-driver'
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, 'docs', 'data')
+e = html.escape
+
+p = argparse.ArgumentParser()
+p.add_argument('--collect', default=None)
+p.add_argument('--client-tag', default='5')
+p.add_argument('--date', default=None)
+a = p.parse_args()
+
+
+def order(tag):
+    return [int(x) for x in re.findall(r'\d+', tag)] or [99]
+
+
+if a.collect:
+    run = dict(date=a.date or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'), client_tag=a.client_tag, servers={})
+    for f in sorted(glob.glob(os.path.join(a.collect, 'bench-*.json'))):
+        tag = os.path.basename(f)[6:-5]
+        run['servers'][tag] = dict(bench=json.load(open(f)))
+        c = os.path.join(a.collect, f'checks-{tag}.json')
+        if os.path.exists(c):
+            run['servers'][tag]['checks'] = json.load(open(c))
+    if not run['servers']:
+        raise SystemExit('nothing to collect in ' + a.collect)
+    os.makedirs(DATA, exist_ok=True)
+    json.dump(run, open(os.path.join(DATA, run['date'] + '.json'), 'w'), indent=1)
+
+runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(DATA, '2*.json')))]
+if not runs:
+    raise SystemExit('no runs in docs/data')
+json.dump([r['date'] for r in runs], open(os.path.join(DATA, 'index.json'), 'w'))
+last = runs[-1]
+tags = sorted(last['servers'], key=order)
+
+
+def ms(v):
+    return f'{v:,.1f}' if v < 100 else f'{v:,.0f}'
+
+
+def med(bench, drv, test):
+    t = bench['drivers'].get(drv, {}).get('tests', {}).get(test, {})
+    return t.get('median'), t.get('error')
+
+
+def ratio(bench, test):
+    x, y = med(bench, PURE, test)[0], med(bench, NATIVE, test)[0]
+    return x / y if x and y else None
+
+
+def verdict(r):
+    if r is None:
+        return '', ''
+    if 0.9 <= r <= 1.1:
+        return 'even', 'even'
+    return (f'native, {r:.1f}×', 'nat') if r > 1 else (f'firebirdsql, {1 / r:.1f}×', 'pure')
+
+
+def label(bench, key, text):
+    return text.format(**bench['params'])
+
+
+def server_name(tag, bench):
+    info = bench['drivers'].get(NATIVE, {}).get('info', {})
+    sv = info.get('server_version') or ''
+    m = re.search(r'(\d+\.\d+\.\d+\.\d+)', sv)
+    return 'Firebird ' + (m.group(1) if m else (info.get('engine') or tag)) + (' (snapshot)' if 'snapshot' in tag else '')
+
+
+out = []
+w = out.append
+b0 = last['servers'][tags[0]]['bench']
+ver = {d: next((last['servers'][t]['bench']['drivers'][d]['version'] for t in tags if d in last['servers'][t]['bench']['drivers']), '?') for d in (PURE, NATIVE)}
+
+w(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firebird Python driver benchmarks</title>
+<meta name="description" content="Weekly speed benchmark and compatibility checks of the two Python drivers for Firebird: firebirdsql and firebird-driver.">
+<style>
+:root {{ --bg:#fbfaf7; --fg:#22201c; --mut:#6b665c; --line:#ddd8cc; --head:#f1ede3; --nat:#1f5f8b; --pure:#1d7a6c; --bad:#a8322a; --ok:#2f7a3d; }}
+@media (prefers-color-scheme: dark) {{ :root {{ --bg:#17181a; --fg:#e8e6e1; --mut:#a09b90; --line:#34363a; --head:#202226; --nat:#7fb8e0; --pure:#6fcdbb; --bad:#f08a80; --ok:#7fcf8e; }} }}
+* {{ box-sizing:border-box }} body {{ margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }}
+main {{ max-width:980px; margin:0 auto; padding:28px 18px 60px }} h1 {{ font-size:1.9rem; margin:0 0 6px; text-wrap:balance }} h2 {{ font-size:1.3rem; margin:40px 0 8px }} h3 {{ font-size:1.05rem; margin:26px 0 6px }}
+p {{ margin:8px 0 }} .mut {{ color:var(--mut) }} a {{ color:var(--nat) }} code {{ font-family:ui-monospace,Consolas,monospace; font-size:.92em }}
+.scroll {{ overflow-x:auto }} table {{ border-collapse:collapse; width:100%; margin:8px 0 4px; font-variant-numeric:tabular-nums }}
+th,td {{ padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }} th {{ background:var(--head); font-weight:600; font-size:.9rem }}
+td.n,th.n {{ text-align:right; white-space:nowrap }} .nat {{ color:var(--nat); font-weight:600 }} .pure {{ color:var(--pure); font-weight:600 }} .even {{ color:var(--mut) }}
+.pass {{ color:var(--ok) }} .fail {{ color:var(--bad); font-weight:600 }} .msg {{ display:block; color:var(--mut); font-weight:400; font-size:.82rem; max-width:34ch }}
+nav a {{ margin-right:16px }} footer {{ margin-top:48px; color:var(--mut); font-size:.9rem }}
+</style></head><body><main>
+<h1>Firebird Python driver benchmarks</h1>
+<p class="mut">firebirdsql {e(ver[PURE])} (pure Python) against firebird-driver {e(ver[NATIVE])} (official, through fbclient). Last run: {e(last['date'])}. Runs every week.</p>
+<nav><a href="{REPO}#readme">How to run it</a><a href="{REPO}/blob/main/KNOWN-ISSUES.md">Known issues</a><a href="{REPO}/blob/main/ROADMAP.md">Roadmap</a><a href="data/{e(last['date'])}.json">Raw data of this run</a></nav>
+
+<h2>Speed</h2>
+<p>Median time in milliseconds of {b0['params']['runs']} runs after {b0['params']['warmup']} warm-up, each driver used directly through its DB-API. The last column says which driver was faster and by how much; within 10% is called even.</p>
+''')
+for tag in tags:
+    b = last['servers'][tag]['bench']
+    crypt = b['drivers'].get(NATIVE, {}).get('info', {}).get('wire_crypt')
+    w(f'<h3>{e(server_name(tag, b))}</h3><div class="scroll"><table><tr><th>Test</th><th class="n">firebirdsql</th><th class="n">firebird-driver</th><th>Faster</th></tr>')
+    for key, text in TESTS:
+        cells = []
+        for d in (PURE, NATIVE):
+            v, err = med(b, d, key)
+            cells.append(f'<td class="n">{ms(v)}</td>' if v else f'<td class="n fail">failed<span class="msg">{e(err or "not run")}</span></td>')
+        t, cls = verdict(ratio(b, key))
+        w(f'<tr><td>{e(label(b, key, text))}</td>{cells[0]}{cells[1]}<td class="{cls}">{e(t)}</td></tr>')
+    w(f'</table></div><p class="mut">Image <code>firebirdsql/firebird:{e(tag)}</code>; wire encryption: {e(crypt or "default")}.</p>')
+
+w('<h2>Compatibility checks</h2><p>The same short list of things tried with each driver on each server. It is not a test suite; a failed cell shows what the driver or the server answered. What is behind the failures is in the <a href="' + REPO + '/blob/main/KNOWN-ISSUES.md">known issues</a>.</p>')
+ctags = [t for t in tags if last['servers'][t].get('checks')]
+if ctags:
+    names = []
+    for t in ctags:
+        for c in last['servers'][t]['checks']:
+            if c['status'] != 'INFO' and c['check'] not in names:
+                names.append(c['check'])
+    w('<div class="scroll"><table><tr><th rowspan="2">Check</th>' + ''.join(f'<th colspan="2">{e(server_name(t, last["servers"][t]["bench"]))}</th>' for t in ctags) + '</tr><tr>' + '<th>firebirdsql</th><th>firebird-driver</th>' * len(ctags) + '</tr>')
+    tot = {}
+    for n in names:
+        row = f'<tr><td>{e(n)}</td>'
+        for t in ctags:
+            for d in (PURE, NATIVE):
+                c = next((c for c in last['servers'][t]['checks'] if c['check'] == n and c['driver'] == d), None)
+                if not c:
+                    row += '<td class="mut">not run</td>'
+                elif c['status'] == 'PASS':
+                    row += '<td class="pass">passed</td>'; tot[(t, d)] = tot.get((t, d), 0) + 1
+                else:
+                    row += f'<td class="fail">failed<span class="msg">{e(c["message"])}</span></td>'
+        w(row + '</tr>')
+    w('<tr><th>Passed</th>' + ''.join(f'<th>{tot.get((t, d), 0)} of {len(names)}</th>' for t in ctags for d in (PURE, NATIVE)) + '</tr></table></div>')
+    w('<p class="mut">The schema check uses Firebird 6 syntax, so it fails on older servers for both drivers.</p>')
+
+w('<h2>History</h2><p>Time of firebirdsql divided by time of firebird-driver, run by run. Above 1 the native driver was faster, below 1 the pure Python one. The runs are on shared virtual machines, so small changes from week to week mean nothing.</p>')
+for tag in tags:
+    rows = [r for r in runs if tag in r['servers']][-26:]
+    b = last['servers'][tag]['bench']
+    w(f'<h3>{e(server_name(tag, b))}</h3><div class="scroll"><table><tr><th>Run</th><th>firebirdsql</th><th>firebird-driver</th>' + ''.join(f'<th class="n">{e(label(b, k, t))}</th>' for k, t in TESTS) + '</tr>')
+    for r in reversed(rows):
+        rb = r['servers'][tag]['bench']
+        w(f'<tr><td><a href="data/{e(r["date"])}.json">{e(r["date"])}</a></td>' + ''.join(f'<td>{e(rb["drivers"].get(d, {}).get("version", "?"))}</td>' for d in (PURE, NATIVE))
+          + ''.join((lambda x: f'<td class="n {verdict(x)[1]}">{x:.2f}</td>' if x else '<td class="n fail">failed</td>')(ratio(rb, k)) for k, _ in TESTS) + '</tr>')
+    w('</table></div>')
+
+w(f'''<h2>How to read this</h2>
+<p>Each run uses one machine: the server in Docker and both drivers beside it, connected over loopback with the server's default settings (wire encryption on from Firebird 3, compression off). There is no network latency, which favours whichever driver needs more round trips. Last run on {e(b0['platform'])}, Python {e(b0['python'])}, {b0['cpus']} CPUs; firebird-driver used the client library of the <code>firebirdsql/firebird:{e(last.get('client_tag', '5'))}</code> image.</p>
+<p>Row fetching and inserts spend most of their time in Python for both drivers. BLOB payloads are ASCII bytes, because firebirdsql cannot send arbitrary bytes to a Firebird 6 server at the moment. The Firebird 6 server is a snapshot build that changes from week to week.</p>
+<footer>An independent project, not affiliated with the Firebird Project or the maintainers of either driver. Scripts and this page were written with AI assistance. <a href="{REPO}">Source on GitHub</a>, MIT licence.</footer>
+</main></body></html>
+''')
+open(os.path.join(HERE, 'docs', 'index.html'), 'w', encoding='utf-8').write(''.join(out))
+print('docs/index.html:', len(runs), 'run(s), last', last['date'])
