@@ -28,10 +28,11 @@ cd firebird-python-benchmarks
 
 1. makes `.venv` and installs the newest `firebirdsql` and `firebird-driver`;
 2. copies the `fbclient` library out of the `firebirdsql/firebird:5` image into `client/` (firebird-driver needs it);
-3. for each server: pulls the image, starts it on `127.0.0.1:13060`, runs `bench.py`, `tpcc.py` and `checks.py`, removes the container;
+3. for each server: pulls the image, starts it on `127.0.0.1:13060` with `WireCrypt = Enabled`, runs `bench.py`
+   (encrypted, then again with `--no-crypt`), `tpcc.py` and `checks.py`, removes the container;
 4. writes `docs/data/<date>.json` and rebuilds `docs/index.html`.
 
-A full run takes about 20 minutes. Options are environment variables:
+A full run takes about 30 minutes. Options are environment variables:
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -107,7 +108,8 @@ for the disk, so on a slow disk the server sets the pace and the drivers look al
 - **Shared runners.** GitHub's virtual machines are noisy. Compare the two columns of one run, not this week's
   milliseconds with last week's.
 - **One workload each.** Six small tests are not your application.
-- **Defaults only.** Wire encryption is on, compression is off, nothing is tuned on either side.
+- **Defaults only.** Compression is off and nothing is tuned on either side. Wire encryption is on, except in
+  the pass that measures what it costs.
 - **The Firebird 6 server is a snapshot**, a different build every week, and neither driver states that it supports it.
 - **The checks are not a test suite.** They are a list of things that were tried, kept because they found something.
 

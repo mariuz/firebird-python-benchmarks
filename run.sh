@@ -36,9 +36,11 @@ for tag in $SERVERS; do
   echo "== Firebird $tag"
   docker pull -q "firebirdsql/firebird:$tag" >/dev/null
   docker rm -f "$name" >/dev/null 2>&1 || true
-  docker run -d --name "$name" -p "127.0.0.1:$PORT:3050" -e FIREBIRD_ROOT_PASSWORD=masterkey "firebirdsql/firebird:$tag" >/dev/null
+  docker run -d --name "$name" -p "127.0.0.1:$PORT:3050" -e FIREBIRD_ROOT_PASSWORD=masterkey -e FIREBIRD_CONF_WireCrypt=Enabled "firebirdsql/firebird:$tag" >/dev/null
   trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
   $PY bench.py --port "$PORT" --wait 90 --fbclient "$FBCLIENT" --json "work/bench-$tag.json" ${BENCH_ARGS:-}
+  echo "-- without wire encryption"
+  $PY bench.py --port "$PORT" --no-crypt --runs 3 --fbclient "$FBCLIENT" --json "work/plain-$tag.json" ${BENCH_ARGS:-}
   $PY tpcc.py --port "$PORT" --fbclient "$FBCLIENT" --json "work/tpcc-$tag.json" ${TPCC_ARGS:-}
   case "$tag" in
     3*) ;;                                   # the checks use Firebird 4 types

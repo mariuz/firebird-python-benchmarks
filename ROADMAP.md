@@ -4,12 +4,14 @@ What this project should do next, roughly in order. Nothing here is promised.
 
 ## Soon
 
-- [ ] Report the bugs in [KNOWN-ISSUES.md](KNOWN-ISSUES.md) to the projects they belong to, each with its
-      reproduction, and link the issues from that file.
-- [ ] Mark a check on the page as "known" when it has an entry in KNOWN-ISSUES.md, and flag a check that
+- [x] Report the bugs in [KNOWN-ISSUES.md](KNOWN-ISSUES.md) to the projects they belong to: pyfirebirdsql pull
+      requests #155 (128-bit parameters) and #156 (binary data), beside #142.
+- [ ] Follow those pull requests to a release, then drop the workarounds here (the ASCII BLOB payload).
+- [ ] Report the fbadmin script problem listed under "Tools met along the way".
+- [x] Mark a check on the page as "known" when it has an entry in KNOWN-ISSUES.md, and flag a check that
       changes from one week to the next (a new failure, or a fix that arrived).
-- [ ] Run each server with wire encryption off as well, to show what encryption in Python costs firebirdsql.
-- [ ] Record the exact build of the Firebird 6 snapshot in the history table.
+- [x] Run each server with wire encryption off as well, to show what encryption in Python costs firebirdsql.
+- [x] Record the exact build of the Firebird 6 snapshot in the history table.
 
 ## Benchmark
 

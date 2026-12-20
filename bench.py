@@ -22,6 +22,7 @@ p.add_argument('--rows', type=int, default=100000, help='rows fetched')
 p.add_argument('--inserts', type=int, default=5000, help='rows inserted with executemany')
 p.add_argument('--roundtrips', type=int, default=1000)
 p.add_argument('--blob-mb', type=int, default=10)
+p.add_argument('--no-crypt', action='store_true', help='ask for no wire encryption (the server must allow it: WireCrypt = Enabled)')
 p.add_argument('--wait', type=int, default=0, help='seconds to wait for the server to accept connections')
 p.add_argument('--json', default=None)
 a = p.parse_args()
@@ -34,12 +35,25 @@ class Pure:
         import firebirdsql
         self.m, self.version = firebirdsql, firebirdsql.__version__
         self.kw = dict(host=a.host, port=a.port, user=a.user, password=a.password, charset='UTF8')
+        if a.no_crypt:
+            self.kw['wire_crypt'] = False
+
+    def _open(self, fn, db):
+        try:
+            return fn(database=db, **self.kw)
+        except self.m.OperationalError:
+            if not a.no_crypt or 'auth_plugin_name' in self.kw:
+                raise
+            # without encryption firebirdsql 1.5.1 does not fall back to another authentication plugin
+            # (KNOWN-ISSUES.md, entry 8): name the older one and try again
+            self.kw['auth_plugin_name'] = 'Srp'
+            return fn(database=db, **self.kw)
 
     def create(self, db):
-        return self.m.create_database(database=db, **self.kw)
+        return self._open(self.m.create_database, db)
 
     def connect(self, db):
-        return self.m.connect(database=db, **self.kw)
+        return self._open(self.m.connect, db)
 
 
 class Native:
@@ -50,6 +64,8 @@ class Native:
         if a.fbclient:
             fd.load_api(a.fbclient)
         self.m, self.version = fd, fd.__VERSION__
+        if a.no_crypt:
+            fd.driver_config.db_defaults.config.value = 'WireCrypt = Disabled'
         self.kw = dict(user=a.user, password=a.password, charset='UTF8')
 
     def dsn(self, db):
@@ -165,7 +181,7 @@ if a.wait:
 out = dict(
     when=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
     python=platform.python_version(), platform=platform.platform(), cpus=os.cpu_count(),
-    params=dict(runs=a.runs, warmup=a.warmup, rows=a.rows, inserts=a.inserts, roundtrips=a.roundtrips, blob_mb=a.blob_mb),
+    params=dict(crypt=not a.no_crypt, runs=a.runs, warmup=a.warmup, rows=a.rows, inserts=a.inserts, roundtrips=a.roundtrips, blob_mb=a.blob_mb),
     drivers={})
 for D in (Pure, Native):
     d = D()

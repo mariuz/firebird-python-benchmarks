@@ -30,6 +30,9 @@ if a.collect:
     for f in sorted(glob.glob(os.path.join(a.collect, 'bench-*.json'))):
         tag = os.path.basename(f)[6:-5]
         run['servers'][tag] = dict(bench=json.load(open(f)))
+        pl = os.path.join(a.collect, f'plain-{tag}.json')
+        if os.path.exists(pl):
+            run['servers'][tag]['bench_plain'] = json.load(open(pl))
         t = os.path.join(a.collect, f'tpcc-{tag}.json')
         if os.path.exists(t):
             run['servers'][tag]['tpcc'] = json.load(open(t))
@@ -109,6 +112,22 @@ def chart(title, sub, rows, unit, fmt=ms):
             f'<svg viewBox="0 0 320 {h}" role="img" aria-label="{e(title)}: {e(sub)}, by server and driver">{"".join(g)}</svg></figure>')
 
 
+ISSUES = REPO + '/blob/main/KNOWN-ISSUES.md'
+# failing checks of firebirdsql that have an entry in KNOWN-ISSUES.md: check name -> (entry number, anchor)
+KNOWN = {
+    'INT128 parameter, 2**100': (1, '#1-large-int128-and-numeric38-parameters-are-stored-as-wrong-values'),
+    'NUMERIC(38,6) parameter': (1, '#1-large-int128-and-numeric38-parameters-are-stored-as-wrong-values'),
+    'VARCHAR OCTETS parameter, any bytes': (2, '#2-octets-values-with-non-text-bytes-cannot-be-read-back'),
+    'binary BLOB parameter, any bytes': (3, '#3-firebird-6-refuses-binary-parameters-with-non-text-bytes'),
+    'read VARCHAR CHARACTER SET NONE, UTF8 connection': (4, '#4-firebird-6-text-without-a-character-set-cannot-be-read-under-a-utf8-connection'),
+    'read RDB$CONSTRAINT_TYPE': (4, '#4-firebird-6-text-without-a-character-set-cannot-be-read-under-a-utf8-connection'),
+}
+
+
+def check_states(run):
+    return {(t, c['driver'], c['check']): c['status'] for t, s in run['servers'].items() for c in s.get('checks', []) if c['status'] != 'INFO'}
+
+
 LEGEND = f'<p class="legend"><span><i style="background:var(--s1)"></i>{PURE}</span><span><i style="background:var(--s2)"></i>{NATIVE}</span></p>'
 
 out = []
@@ -160,6 +179,20 @@ for tag in tags:
         w(f'<tr><td>{e(label(b, key, text))}</td>{cells[0]}{cells[1]}<td class="{cls}">{e(t)}</td></tr>')
     w(f'</table></div><p class="mut">Image <code>firebirdsql/firebird:{e(tag)}</code>; wire encryption: {e(crypt or "default")}.</p>')
 
+ptags = [t for t in tags if last['servers'][t].get('bench_plain')]
+if ptags:
+    w('<h2>What wire encryption costs</h2><p>The same tests with wire encryption switched off by the client (the servers run with <code>WireCrypt = Enabled</code>). firebirdsql encrypts in Python, fbclient in C, so the gap between the two columns of a driver is the price of encryption in that driver. Median of 3 runs, milliseconds.</p>')
+    w('<div class="scroll"><table><tr><th rowspan="2">Server</th><th rowspan="2">Test</th><th colspan="3">firebirdsql</th><th colspan="3">firebird-driver</th></tr><tr>' + '<th class="n">encrypted</th><th class="n">plain</th><th class="n">encrypted ÷ plain</th>' * 2 + '</tr>')
+    for t in ptags:
+        be, bp = last['servers'][t]['bench'], last['servers'][t]['bench_plain']
+        for key, text in TESTS[1:]:
+            row = f'<tr><td class="nw">{e(short(t))}</td><td>{e(label(be, key, text))}</td>'
+            for d in (PURE, NATIVE):
+                x, y = med(be, d, key)[0], med(bp, d, key)[0]
+                row += (f'<td class="n">{ms(x)}</td>' if x else '<td class="n fail">failed</td>') + (f'<td class="n">{ms(y)}</td>' if y else '<td class="n fail">failed</td>') + (f'<td class="n">{x / y:.2f}</td>' if x and y else '<td></td>')
+            w(row + '</tr>')
+    w('</table></div>')
+
 TX = [('new_order', 'New-Order'), ('payment', 'Payment'), ('order_status', 'Order-Status'), ('delivery', 'Delivery'), ('stock_level', 'Stock-Level')]
 ttags = [t for t in tags if last['servers'][t].get('tpcc')]
 if ttags:
@@ -187,6 +220,20 @@ if ttags:
 
 w('<h2>Compatibility checks</h2><p>The same short list of things tried with each driver on each server. It is not a test suite; a failed cell shows what the driver or the server answered. What is behind the failures is in the <a href="' + REPO + '/blob/main/KNOWN-ISSUES.md">known issues</a>.</p>')
 ctags = [t for t in tags if last['servers'][t].get('checks')]
+prev = next((r for r in reversed(runs[:-1]) if any(s.get('checks') for s in r['servers'].values())), None)
+if prev and ctags:
+    now, was = check_states(last), check_states(prev)
+    diff = [(k, was[k], now[k]) for k in now if k in was and was[k] != now[k]]
+    new = [k for k in now if k not in was and now[k] == 'FAIL' and k[0] in prev['servers']]
+    if diff or new:
+        w(f'<h3>Changed since {e(prev["date"])}</h3><ul>')
+        for (t, d, n), a0, b1 in diff:
+            w(f'<li><strong class="{"pass" if b1 == "PASS" else "fail"}">{"now passes" if b1 == "PASS" else "now fails"}</strong>: {e(n)} ({d}, {e(short(t))})</li>')
+        for t, d, n in new:
+            w(f'<li><strong class="fail">new check, fails</strong>: {e(n)} ({d}, {e(short(t))})</li>')
+        w('</ul>')
+    else:
+        w(f'<p class="mut">No check changed since the run of {e(prev["date"])}.</p>')
 if ctags:
     names = []
     for t in ctags:
@@ -205,7 +252,9 @@ if ctags:
                 elif c['status'] == 'PASS':
                     row += '<td class="pass">passed</td>'; tot[(t, d)] = tot.get((t, d), 0) + 1
                 else:
-                    row += f'<td class="fail">failed<span class="msg">{e(c["message"])}</span></td>'
+                    k = KNOWN.get(n) if d == PURE else None
+                    note = f' <a href="{ISSUES}{k[1]}">known issue {k[0]}</a>' if k else (' <strong>not in the known issues</strong>' if 'Firebird 6 schemas' not in n else '')
+                    row += f'<td class="fail">failed{note}<span class="msg">{e(c["message"])}</span></td>'
         w(row + '</tr>')
     w('<tr><th>Passed</th>' + ''.join(f'<th>{tot.get((t, d), 0)} of {len(names)}</th>' for t in ctags for d in (PURE, NATIVE)) + '</tr></table></div>')
     w('<p class="mut">The schema check uses Firebird 6 syntax, so it fails on older servers for both drivers.</p>')
@@ -214,10 +263,10 @@ w('<h2>History</h2><p>Time of firebirdsql divided by time of firebird-driver, ru
 for tag in tags:
     rows = [r for r in runs if tag in r['servers']][-26:]
     b = last['servers'][tag]['bench']
-    w(f'<h3>{e(server_name(tag, b))}</h3><div class="scroll"><table><tr><th>Run</th><th>firebirdsql</th><th>firebird-driver</th>' + ''.join(f'<th class="n">{e(label(b, k, t))}</th>' for k, t in TESTS) + '</tr>')
+    w(f'<h3>{e(server_name(tag, b))}</h3><div class="scroll"><table><tr><th>Run</th><th>Server</th><th>firebirdsql</th><th>firebird-driver</th>' + ''.join(f'<th class="n">{e(label(b, k, t))}</th>' for k, t in TESTS) + '</tr>')
     for r in reversed(rows):
         rb = r['servers'][tag]['bench']
-        w(f'<tr><td><a href="data/{e(r["date"])}.json">{e(r["date"])}</a></td>' + ''.join(f'<td>{e(rb["drivers"].get(d, {}).get("version", "?"))}</td>' for d in (PURE, NATIVE))
+        w(f'<tr><td><a href="data/{e(r["date"])}.json">{e(r["date"])}</a></td><td>{e(server_name(tag, rb).replace("Firebird ", "").replace(" (snapshot)", ""))}</td>' + ''.join(f'<td>{e(rb["drivers"].get(d, {}).get("version", "?"))}</td>' for d in (PURE, NATIVE))
           + ''.join((lambda x: f'<td class="n {verdict(x)[1]}">{x:.2f}</td>' if x else '<td class="n fail">failed</td>')(ratio(rb, k)) for k, _ in TESTS) + '</tr>')
     w('</table></div>')
 

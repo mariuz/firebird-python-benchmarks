@@ -5,17 +5,18 @@ First seen on 20 December 2026 with firebirdsql 1.5.1, firebird-driver 2.1.2 and
 6.0.0.2610. The [results page](https://mariuz.github.io/firebird-python-benchmarks/) shows the current state
 every week: when a row there turns to "passed", the entry here is out of date.
 
-Every entry says where it was reported. "Not reported yet" means exactly that: the maintainers may not know.
+Every entry says where it was reported. Pull requests were opened on 20 December 2026; an open pull request is a proposal, not a fix in a release.
 
 | # | Where | Servers | What | Reported |
 |---|---|---|---|---|
-| 1 | firebirdsql | 4, 5, 6 | INT128 and NUMERIC(38) parameters above 64 bits are stored as wrong values, silently | not yet |
-| 2 | firebirdsql | 4, 5 | a `CHARACTER SET OCTETS` value with non-text bytes cannot be read back | not yet |
-| 3 | firebirdsql | 6 | binary parameters with non-text bytes are refused: "Malformed string" | not yet |
+| 1 | firebirdsql | 4, 5, 6 | INT128 and NUMERIC(38) parameters above 64 bits are stored as wrong values, silently | [PR #155](https://github.com/nakagami/pyfirebirdsql/pull/155), open |
+| 2 | firebirdsql | 4, 5 | a `CHARACTER SET OCTETS` value with non-text bytes cannot be read back | [PR #156](https://github.com/nakagami/pyfirebirdsql/pull/156), open |
+| 3 | firebirdsql | 6 | binary parameters with non-text bytes are refused: "Malformed string" | [PR #156](https://github.com/nakagami/pyfirebirdsql/pull/156), open |
 | 4 | firebirdsql | 6 | text without a character set cannot be read under a UTF8 connection | [PR #142](https://github.com/nakagami/pyfirebirdsql/pull/142), open |
 | 5 | firebirdsql | 6 | wire protocol stops at version 17; Firebird 6 has 20 | limitation |
 | 6 | firebirdsql | 6 | no CI on Firebird 6 | [PR #154](https://github.com/nakagami/pyfirebirdsql/pull/154), closed |
 | 7 | firebird-driver | 6 | its own test suite refuses to run on Firebird 6 | limitation |
+| 8 | firebirdsql | 3, 5 | with `wire_crypt=False` the connection fails unless the right authentication plugin is named | not yet |
 
 All snippets assume a connection `con` with `charset='UTF8'` and `cur = con.cursor()`.
 
@@ -42,8 +43,8 @@ the upper bits are lost. Reading such values is fine; only parameters are affect
 correctly. [fbadmin](https://github.com/mariuz/fbadmin/blob/main/docs/upstream-firebirdsql-fb4-types.md) carries
 its own fix and notes on the Firebird 4 types in this driver.
 
-**To fix upstream:** send INT128 and wide NUMERIC/DECIMAL parameters with their full 128 bits, or raise an error
-for values that do not fit.
+**Proposed fix:** [pull request #155](https://github.com/nakagami/pyfirebirdsql/pull/155) sends such values as INT128
+(16 bytes) and anything that fits nowhere as text for the server to convert or refuse.
 
 ### 2. OCTETS values with non-text bytes cannot be read back
 
@@ -58,7 +59,7 @@ cur.execute("select x from t"); cur.fetchone()
 
 The column is binary, but the value is decoded with the connection character set. firebird-driver returns `bytes`.
 
-**To fix upstream:** return `bytes` for columns of character set OCTETS, without decoding.
+**Proposed fix:** [pull request #156](https://github.com/nakagami/pyfirebirdsql/pull/156) returns `bytes` for OCTETS columns.
 
 ### 3. Firebird 6 refuses binary parameters with non-text bytes
 
@@ -71,12 +72,13 @@ cur.execute("insert into t values (?)", [b"\x00\x01\xff" * 5000])
 ```
 
 The same happens for a `varchar(10) character set octets` parameter. Bytes that happen to be valid text pass.
-Probably the driver describes the parameter as text in the connection character set and Firebird 6 validates it
-where older servers did not; this cause is a guess, not confirmed in the code. Because of this, the speed
-benchmark here uses ASCII bytes as its BLOB payload.
+The cause, found while writing the fix: the driver describes binary data to the server as text in the connection
+character set, both a `bytes` parameter sent inline and an OCTETS column when fetching, and Firebird 6 validates
+it where older servers did not. Because of this, the speed benchmark here uses ASCII bytes as its BLOB payload.
 
-**To fix upstream:** describe `bytes` parameters as binary (character set OCTETS, BLOB sub_type 0). It is also
-worth asking the Firebird developers whether the stricter check in 6 is intended.
+**Proposed fix:** [pull request #156](https://github.com/nakagami/pyfirebirdsql/pull/156) describes both as
+character set OCTETS. Whether the stricter check in Firebird 6 is intended has not been asked of the Firebird
+developers.
 
 ### 4. Firebird 6: text without a character set cannot be read under a UTF8 connection
 
@@ -106,6 +108,21 @@ The project's CI tests Firebird 2.5, 3, 4 and 5.
 [Pull request #154](https://github.com/nakagami/pyfirebirdsql/pull/154), which added the snapshot, was closed;
 the maintainer wrote that it will be fixed after Firebird 6 is released.
 [Pull request #153](https://github.com/nakagami/pyfirebirdsql/pull/153), which adapts two tests, is open.
+
+### 8. Without wire encryption, no fallback to another authentication plugin
+
+Seen on Firebird 3.0.14 and 5.0.4 with the server set to `WireCrypt = Enabled` and otherwise default.
+
+```python
+firebirdsql.connect(host=..., database=..., user="SYSDBA", password="masterkey", wire_crypt=False)
+# OperationalError: unavailable database
+```
+
+On Firebird 3 (which offers Srp) it works with `auth_plugin_name="Srp"` and fails with the default and with
+`"Srp256"`; on Firebird 5 (which offers Srp256) it is the other way round. With `wire_crypt=True` every
+combination connects. So the driver appears not to switch to the plugin the server offers when encryption is
+off. Not investigated in the code and not reported yet. The benchmark's unencrypted pass works around it by
+retrying with `auth_plugin_name="Srp"`.
 
 ## firebird-driver
 
