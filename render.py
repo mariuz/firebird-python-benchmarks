@@ -30,6 +30,9 @@ if a.collect:
     for f in sorted(glob.glob(os.path.join(a.collect, 'bench-*.json'))):
         tag = os.path.basename(f)[6:-5]
         run['servers'][tag] = dict(bench=json.load(open(f)))
+        t = os.path.join(a.collect, f'tpcc-{tag}.json')
+        if os.path.exists(t):
+            run['servers'][tag]['tpcc'] = json.load(open(t))
         c = os.path.join(a.collect, f'checks-{tag}.json')
         if os.path.exists(c):
             run['servers'][tag]['checks'] = json.load(open(c))
@@ -80,6 +83,34 @@ def server_name(tag, bench):
     return 'Firebird ' + eng + ('.' + m.group(1) if m and info.get('engine') else '') + (' (snapshot)' if 'snapshot' in tag else '')
 
 
+def short(tag):
+    return 'FB ' + tag.replace('-snapshot', ' snapshot')
+
+
+def chart(title, sub, rows, unit, fmt=ms):
+    """Small grouped horizontal bar chart: one row per server, one bar per driver. rows: (label, firebirdsql, native)."""
+    top = max([v for _, x, y in rows for v in (x, y) if v] or [1])
+    L, BW, RH = 92, 150, 40
+    h = len(rows) * RH + 6
+    g = [f'<line class="ax" x1="{L}" y1="0" x2="{L}" y2="{h - 4}"/>']
+    for i, (lab, x, y) in enumerate(rows):
+        y0 = i * RH + 5
+        g.append(f'<g class="row"><text class="lab" x="{L - 8}" y="{y0 + 17}" text-anchor="end">{e(lab)}</text>')
+        for j, (v, cls, name) in enumerate(((x, 'b1', PURE), (y, 'b2', NATIVE))):
+            yy = y0 + j * 14
+            if v:
+                bw = max(4, v / top * BW)
+                g.append(f'<path class="{cls}" d="M{L} {yy}h{bw - 4:.1f}a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-{bw - 4:.1f}z"><title>{e(lab)}, {name}: {fmt(v)} {e(unit)}</title></path>'
+                         f'<text x="{L + bw + 6:.1f}" y="{yy + 10}">{fmt(v)}</text>')
+            else:
+                g.append(f'<text class="lab" x="{L + 6}" y="{yy + 10}">failed</text>')
+        g.append('</g>')
+    return (f'<figure><figcaption>{e(title)}<span>{e(sub)}</span></figcaption>'
+            f'<svg viewBox="0 0 320 {h}" role="img" aria-label="{e(title)}: {e(sub)}, by server and driver">{"".join(g)}</svg></figure>')
+
+
+LEGEND = f'<p class="legend"><span><i style="background:var(--s1)"></i>{PURE}</span><span><i style="background:var(--s2)"></i>{NATIVE}</span></p>'
+
 out = []
 w = out.append
 b0 = last['servers'][tags[0]]['bench']
@@ -90,16 +121,20 @@ w(f'''<!doctype html>
 <title>Firebird Python driver benchmarks</title>
 <meta name="description" content="Weekly speed benchmark and compatibility checks of the two Python drivers for Firebird: firebirdsql and firebird-driver.">
 <style>
-:root {{ --bg:#fbfaf7; --fg:#22201c; --mut:#6b665c; --line:#ddd8cc; --head:#f1ede3; --nat:#1f5f8b; --pure:#1d7a6c; --bad:#a8322a; --ok:#2f7a3d; }}
-@media (prefers-color-scheme: dark) {{ :root {{ --bg:#17181a; --fg:#e8e6e1; --mut:#a09b90; --line:#34363a; --head:#202226; --nat:#7fb8e0; --pure:#6fcdbb; --bad:#f08a80; --ok:#7fcf8e; }} }}
+:root {{ --bg:#fbfaf7; --fg:#22201c; --mut:#6b665c; --line:#ddd8cc; --head:#f1ede3; --nat:#1f5f8b; --pure:#1d7a6c; --bad:#a8322a; --ok:#2f7a3d; --card:#ffffff; --s1:#257de0; --s2:#f47230; --grid:#e7e7e7; --axis:#c2c2c2; }}
+@media (prefers-color-scheme: dark) {{ :root {{ --bg:#17181a; --fg:#e8e6e1; --mut:#a09b90; --line:#34363a; --head:#202226; --nat:#7fb8e0; --pure:#6fcdbb; --bad:#f08a80; --ok:#7fcf8e; --card:#191919; --s1:#338ced; --s2:#e76624; --grid:#303030; --axis:#474747; }} }}
 * {{ box-sizing:border-box }} body {{ margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }}
 main {{ max-width:980px; margin:0 auto; padding:28px 18px 60px }} h1 {{ font-size:1.9rem; margin:0 0 6px; text-wrap:balance }} h2 {{ font-size:1.3rem; margin:40px 0 8px }} h3 {{ font-size:1.05rem; margin:26px 0 6px }}
 p {{ margin:8px 0 }} .mut {{ color:var(--mut) }} a {{ color:var(--nat) }} code {{ font-family:ui-monospace,Consolas,monospace; font-size:.92em }}
 .scroll {{ overflow-x:auto }} table {{ border-collapse:collapse; width:100%; margin:8px 0 4px; font-variant-numeric:tabular-nums }}
 th,td {{ padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }} th {{ background:var(--head); font-weight:600; font-size:.9rem }}
-td.n,th.n {{ text-align:right; white-space:nowrap }} .nat {{ color:var(--nat); font-weight:600 }} .pure {{ color:var(--pure); font-weight:600 }} .even {{ color:var(--mut) }}
+td.n,th.n {{ text-align:right; white-space:nowrap }} td.nat::before, td.pure::before {{ content:''; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:7px; background:var(--s2) }} td.pure::before {{ background:var(--s1) }} td.n.nat::before, td.n.pure::before {{ display:none }} .even {{ color:var(--mut) }} td.nw {{ white-space:nowrap }}
 .pass {{ color:var(--ok) }} .fail {{ color:var(--bad); font-weight:600 }} .msg {{ display:block; color:var(--mut); font-weight:400; font-size:.82rem; max-width:34ch }}
-nav a {{ margin-right:16px }} footer {{ margin-top:48px; color:var(--mut); font-size:.9rem }}
+nav a {{ margin-right:16px }}
+.charts {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; margin:12px 0 }}
+figure {{ margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 12px 6px }} figcaption {{ font-weight:600; font-size:.95rem }} figcaption span {{ display:block; font-weight:400; font-size:.8rem; color:var(--mut) }}
+svg {{ display:block; width:100%; height:auto; font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }} svg text {{ fill:var(--fg) }} svg .lab {{ fill:var(--mut) }} svg .b1 {{ fill:var(--s1) }} svg .b2 {{ fill:var(--s2) }} svg .ax {{ stroke:var(--axis) }} svg g.row:hover path {{ opacity:.8 }}
+.legend {{ display:flex; gap:18px; font-size:.9rem; margin:10px 0 0 }} .legend i {{ display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px }} footer {{ margin-top:48px; color:var(--mut); font-size:.9rem }}
 </style></head><body><main>
 <h1>Firebird Python driver benchmarks</h1>
 <p class="mut">firebirdsql {e(ver[PURE])} (pure Python) against firebird-driver {e(ver[NATIVE])} (official, through fbclient). Last run: {e(last['date'])}. Runs every week.</p>
@@ -108,6 +143,10 @@ nav a {{ margin-right:16px }} footer {{ margin-top:48px; color:var(--mut); font-
 <h2>Speed</h2>
 <p>Median time in milliseconds of {b0['params']['runs']} runs after {b0['params']['warmup']} warm-up, each driver used directly through its DB-API. The last column says which driver was faster and by how much; within 10% is called even.</p>
 ''')
+w(LEGEND + '<div class="charts">')
+for key, text in TESTS:
+    w(chart(label(b0, key, text), 'milliseconds, shorter is faster', [(short(t), med(last['servers'][t]['bench'], PURE, key)[0], med(last['servers'][t]['bench'], NATIVE, key)[0]) for t in tags], 'ms'))
+w('</div><p class="mut">Each chart has its own scale. The numbers behind the charts are in the tables below.</p>')
 for tag in tags:
     b = last['servers'][tag]['bench']
     crypt = b['drivers'].get(NATIVE, {}).get('info', {}).get('wire_crypt')
@@ -120,6 +159,31 @@ for tag in tags:
         t, cls = verdict(ratio(b, key))
         w(f'<tr><td>{e(label(b, key, text))}</td>{cells[0]}{cells[1]}<td class="{cls}">{e(t)}</td></tr>')
     w(f'</table></div><p class="mut">Image <code>firebirdsql/firebird:{e(tag)}</code>; wire encryption: {e(crypt or "default")}.</p>')
+
+TX = [('new_order', 'New-Order'), ('payment', 'Payment'), ('order_status', 'Order-Status'), ('delivery', 'Delivery'), ('stock_level', 'Stock-Level')]
+ttags = [t for t in tags if last['servers'][t].get('tpcc')]
+if ttags:
+    tp0 = last['servers'][ttags[0]]['tpcc']['params']
+
+    def tp(t, d, k):
+        return last['servers'][t]['tpcc']['drivers'].get(d, {}).get(k)
+    w(f'''<h2>OLTP: a TPC-C style workload</h2>
+<p>The nine tables and five transactions of TPC-C (New-Order 45%, Payment 43%, Order-Status, Delivery and Stock-Level 4% each), run for {tp0['seconds']:g} seconds by one connection without think time, with prepared statements kept. Both drivers get the same data and the same sequence of transactions. <strong>This is not a TPC-C result</strong> and cannot be compared with one: one warehouse scaled down ({tp0['districts']} districts, {tp0['customers']:,} customers each, {tp0['items']:,} items), one terminal, nothing audited.</p>''')
+    w(LEGEND + '<div class="charts">')
+    w(chart('New orders per minute', 'higher is better', [(short(t), tp(t, PURE, 'new_orders_per_minute'), tp(t, NATIVE, 'new_orders_per_minute')) for t in ttags], 'per minute', lambda v: f'{v:,.0f}'))
+    w(chart('All transactions per minute', 'higher is better', [(short(t), tp(t, PURE, 'tpm'), tp(t, NATIVE, 'tpm')) for t in ttags], 'per minute', lambda v: f'{v:,.0f}'))
+    for k, name in TX[:2]:
+        w(chart(f'{name}: median time', 'milliseconds, shorter is faster', [(short(t), (tp(t, PURE, 'tx') or {}).get(k, {}).get('median'), (tp(t, NATIVE, 'tx') or {}).get(k, {}).get('median')) for t in ttags], 'ms'))
+    w('</div>')
+    w('<div class="scroll"><table><tr><th>Server</th><th>Driver</th><th class="n">New orders/min</th><th class="n">Transactions/min</th>' + ''.join(f'<th class="n">{n}, ms</th>' for _, n in TX) + '</tr>')
+    for t in ttags:
+        for d in (PURE, NATIVE):
+            r = last['servers'][t]['tpcc']['drivers'].get(d, {})
+            if 'error' in r or not r:
+                w(f'<tr><td class="nw">{e(server_name(t, last["servers"][t]["bench"]))}</td><td class="nw">{d}</td><td class="fail" colspan="{2 + len(TX)}">failed<span class="msg">{e(r.get("error", "not run"))}</span></td></tr>'); continue
+            w(f'<tr><td class="nw">{e(server_name(t, last["servers"][t]["bench"]))}</td><td class="nw">{d}</td><td class="n">{r["new_orders_per_minute"]:,}</td><td class="n">{r["tpm"]:,}</td>'
+              + ''.join(f'<td class="n">{ms(r["tx"][k]["median"]) if k in r["tx"] else "–"}</td>' for k, _ in TX) + '</tr>')
+    w('</table></div><p class="mut">Times are the median of each transaction, commit included. Every commit waits for the disk (forced writes are on), so on a slow disk the server, not the driver, sets the pace.</p>')
 
 w('<h2>Compatibility checks</h2><p>The same short list of things tried with each driver on each server. It is not a test suite; a failed cell shows what the driver or the server answered. What is behind the failures is in the <a href="' + REPO + '/blob/main/KNOWN-ISSUES.md">known issues</a>.</p>')
 ctags = [t for t in tags if last['servers'][t].get('checks')]

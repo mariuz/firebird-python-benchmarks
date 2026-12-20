@@ -1,6 +1,6 @@
 # Firebird Python driver benchmarks
 
-A weekly speed benchmark and a short list of compatibility checks for the two Python drivers of
+A weekly speed benchmark, a TPC-C style OLTP workload and a short list of compatibility checks for the two Python drivers of
 [Firebird](https://firebirdsql.org/):
 
 - [firebirdsql](https://github.com/nakagami/pyfirebirdsql) — pure Python, speaks the wire protocol itself;
@@ -28,10 +28,10 @@ cd firebird-python-benchmarks
 
 1. makes `.venv` and installs the newest `firebirdsql` and `firebird-driver`;
 2. copies the `fbclient` library out of the `firebirdsql/firebird:5` image into `client/` (firebird-driver needs it);
-3. for each server: pulls the image, starts it on `127.0.0.1:13060`, runs `bench.py` and `checks.py`, removes the container;
+3. for each server: pulls the image, starts it on `127.0.0.1:13060`, runs `bench.py`, `tpcc.py` and `checks.py`, removes the container;
 4. writes `docs/data/<date>.json` and rebuilds `docs/index.html`.
 
-A full run takes about 15 minutes. Options are environment variables:
+A full run takes about 20 minutes. Options are environment variables:
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -39,6 +39,7 @@ A full run takes about 15 minutes. Options are environment variables:
 | `PORT` | `13060` | local port the server is published on |
 | `CLIENT_TAG` | `5` | image the `fbclient` library is copied from |
 | `BENCH_ARGS` | | extra arguments for `bench.py`, for example `--runs 3 --rows 20000` |
+| `TPCC_ARGS` | | extra arguments for `tpcc.py`, for example `--seconds 120` |
 
 ```bash
 SERVERS="5 6-snapshot" BENCH_ARGS="--runs 3" ./run.sh     # a quicker run
@@ -52,6 +53,7 @@ on the server and dropped afterwards.
 ```bash
 pip install -r requirements.txt
 python bench.py --host 127.0.0.1 --port 3050 --password masterkey --dbdir /tmp --json result.json
+python tpcc.py --host 127.0.0.1 --port 3050 --password masterkey --dbdir /tmp --seconds 60
 python checks.py 3050 -            # port, fbclient library ("-" for the system one)
 ```
 
@@ -74,6 +76,30 @@ warm up and then five times; the page shows the median in milliseconds.
 
 The rows to fetch are generated on the server, so preparing them costs both drivers the same.
 
+## The OLTP workload
+
+`tpcc.py` follows the design of [TPC-C](https://www.tpc.org/tpcc/): the nine tables (warehouse, district,
+customer, history, orders, new_order, order_line, item, stock) and the five transactions with their standard
+statement flow and mix.
+
+| Transaction | Share | What it does |
+|---|---|---|
+| New-Order | 45% | reads warehouse, district and customer, inserts an order with 5 to 15 lines, updates the stock of each; 1% roll back |
+| Payment | 43% | updates warehouse, district and customer balances, inserts a history row; 60% find the customer by last name |
+| Order-Status | 4% | reads a customer's last order and its lines |
+| Delivery | 4% | delivers the oldest new order of every district |
+| Stock-Level | 4% | counts recently sold items that are low in stock |
+
+One connection runs the mix for 30 seconds after 5 seconds of warm-up, with no think time and with prepared
+statements kept (`--no-prepare` turns that off). Each driver gets its own freshly loaded database and the same
+random seed, so both run the same sequence of transactions. The page shows new orders per minute, all
+transactions per minute and the median time of each transaction.
+
+**It is not a TPC-C result and must not be compared with one.** The data is one warehouse scaled down
+(10 districts, 300 customers each, 10,000 items, where TPC-C has 3,000 and 100,000), there is one terminal
+instead of ten per warehouse, no keying or think time, no response-time limits and no audit. Every commit waits
+for the disk, so on a slow disk the server sets the pace and the drivers look alike.
+
 ## What it does not tell you
 
 - **No network.** Server and drivers share one machine and talk over loopback. Real latency changes the picture,
@@ -90,6 +116,7 @@ The rows to fetch are generated on the server, so preparing them costs both driv
 | File | |
 |---|---|
 | `bench.py` | the speed benchmark |
+| `tpcc.py` | the TPC-C style OLTP workload |
 | `checks.py` | the compatibility checks |
 | `render.py` | collects a run and writes the page |
 | `run.sh` | runs all of it |

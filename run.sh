@@ -39,6 +39,7 @@ for tag in $SERVERS; do
   docker run -d --name "$name" -p "127.0.0.1:$PORT:3050" -e FIREBIRD_ROOT_PASSWORD=masterkey "firebirdsql/firebird:$tag" >/dev/null
   trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
   $PY bench.py --port "$PORT" --wait 90 --fbclient "$FBCLIENT" --json "work/bench-$tag.json" ${BENCH_ARGS:-}
+  $PY tpcc.py --port "$PORT" --fbclient "$FBCLIENT" --json "work/tpcc-$tag.json" ${TPCC_ARGS:-}
   case "$tag" in
     3*) ;;                                   # the checks use Firebird 4 types
     *) $PY checks.py "$PORT" "$FBCLIENT" "work/checks-$tag.json" > "work/checks-$tag.txt" || echo "checks failed to run on $tag"

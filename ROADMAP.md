@@ -25,6 +25,14 @@ What this project should do next, roughly in order. Nothing here is promised.
 - [ ] Development versions of both drivers from Git beside the PyPI releases, to see a change before it ships.
 - [ ] Other drivers that appear, and the SQLAlchemy dialect on top of each driver.
 
+## OLTP
+
+- [x] A TPC-C style workload with one connection.
+- [ ] Several terminals at once (threads or processes), to see how each driver behaves under concurrency.
+- [ ] More warehouses and the full TPC-C sizes, with longer runs.
+- [ ] The same workload with forced writes off, to take the disk out of the comparison.
+- [ ] A read-mostly workload in the style of TPC-H or pgbench's select-only mode.
+
 ## Checks
 
 - [ ] Checks for what Firebird 6 adds beyond schemas, as the release takes shape.
@@ -34,6 +42,7 @@ What this project should do next, roughly in order. Nothing here is promised.
 
 ## Page
 
+- [x] Bar charts of the last run.
 - [ ] A chart of the ratios over time, once there are enough runs to draw one.
 - [ ] An RSS or Atom feed of changes in the checks.
 
