@@ -1,0 +1,2152 @@
+{
+ "date": "2026-12-21",
+ "client_tag": "5",
+ "servers": {
+  "3": {
+   "bench": {
+    "when": "2026-12-21T13:03:41Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": true,
+     "runs": 5,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "3.0.14",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 5.24,
+        "min": 5.13,
+        "max": 6.11,
+        "runs": 5
+       },
+       "roundtrips": {
+        "median": 348.58,
+        "min": 342.41,
+        "max": 353.99,
+        "runs": 5
+       },
+       "fetch": {
+        "median": 1291.16,
+        "min": 1281.58,
+        "max": 1327.93,
+        "runs": 5
+       },
+       "insert": {
+        "median": 705.42,
+        "min": 698.22,
+        "max": 718.22,
+        "runs": 5
+       },
+       "blob_write": {
+        "median": 1323.87,
+        "min": 1315.61,
+        "max": 1340.06,
+        "runs": 5
+       },
+       "blob_read": {
+        "median": 1077.77,
+        "min": 1074.0,
+        "max": 1088.33,
+        "runs": 5
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "3.0.14",
+       "wire_crypt": null,
+       "server_version": "LI-V6.3.14.33856 Firebird 3.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 4.93,
+        "min": 4.91,
+        "max": 5.1,
+        "runs": 5
+       },
+       "roundtrips": {
+        "median": 80.82,
+        "min": 80.22,
+        "max": 82.11,
+        "runs": 5
+       },
+       "fetch": {
+        "median": 1132.91,
+        "min": 1095.13,
+        "max": 1151.63,
+        "runs": 5
+       },
+       "insert": {
+        "median": 907.66,
+        "min": 905.63,
+        "max": 977.83,
+        "runs": 5
+       },
+       "blob_write": {
+        "median": 191.87,
+        "min": 191.46,
+        "max": 209.51,
+        "runs": 5
+       },
+       "blob_read": {
+        "median": 51.07,
+        "min": 49.54,
+        "max": 51.33,
+        "runs": 5
+       }
+      }
+     }
+    }
+   },
+   "bench_plain": {
+    "when": "2026-12-21T13:04:25Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": false,
+     "runs": 3,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "3.0.14",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 4.96,
+        "min": 4.92,
+        "max": 5.06,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 250.79,
+        "min": 250.09,
+        "max": 256.91,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 655.27,
+        "min": 642.23,
+        "max": 670.06,
+        "runs": 3
+       },
+       "insert": {
+        "median": 597.85,
+        "min": 587.08,
+        "max": 663.47,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 269.18,
+        "min": 257.75,
+        "max": 281.03,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 38.33,
+        "min": 37.2,
+        "max": 42.5,
+        "runs": 3
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "3.0.14",
+       "wire_crypt": null,
+       "server_version": "LI-V6.3.14.33856 Firebird 3.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 5.3,
+        "min": 5.27,
+        "max": 5.39,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 85.88,
+        "min": 84.22,
+        "max": 86.1,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 1143.14,
+        "min": 1115.65,
+        "max": 1144.08,
+        "runs": 3
+       },
+       "insert": {
+        "median": 921.82,
+        "min": 909.49,
+        "max": 932.91,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 164.08,
+        "min": 159.66,
+        "max": 165.41,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 25.96,
+        "min": 25.27,
+        "max": 27.07,
+        "runs": 3
+       }
+      }
+     }
+    }
+   },
+   "tpcc": {
+    "when": "2026-12-21T13:04:42Z",
+    "python": "3.12.16",
+    "params": {
+     "seconds": 30,
+     "warmup": 5,
+     "warehouses": 1,
+     "districts": 10,
+     "customers": 300,
+     "items": 10000,
+     "prepared": true,
+     "seed": 2026
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "seconds": 30.01,
+      "transactions": 4546,
+      "rollbacks": 26,
+      "tpm": 9089,
+      "new_orders_per_minute": 4151,
+      "tx": {
+       "new_order": {
+        "count": 2076,
+        "median": 10.53,
+        "p95": 14.67
+       },
+       "payment": {
+        "count": 1951,
+        "median": 2.37,
+        "p95": 2.67
+       },
+       "order_status": {
+        "count": 178,
+        "median": 1.27,
+        "p95": 1.45
+       },
+       "delivery": {
+        "count": 168,
+        "median": 15.81,
+        "p95": 16.92
+       },
+       "stock_level": {
+        "count": 173,
+        "median": 1.07,
+        "p95": 1.16
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "seconds": 30.0,
+      "transactions": 4300,
+      "rollbacks": 25,
+      "tpm": 8599,
+      "new_orders_per_minute": 3930,
+      "tx": {
+       "new_order": {
+        "count": 1965,
+        "median": 11.37,
+        "p95": 15.82
+       },
+       "payment": {
+        "count": 1848,
+        "median": 2.39,
+        "p95": 2.72
+       },
+       "order_status": {
+        "count": 166,
+        "median": 1.2,
+        "p95": 1.41
+       },
+       "delivery": {
+        "count": 157,
+        "median": 16.27,
+        "p95": 17.57
+       },
+       "stock_level": {
+        "count": 164,
+        "median": 1.05,
+        "p95": 1.19
+       }
+      }
+     }
+    }
+   }
+  },
+  "4": {
+   "bench": {
+    "when": "2026-12-21T13:05:56Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": true,
+     "runs": 5,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "4.0.7",
+       "wire_crypt": "ChaCha64"
+      },
+      "tests": {
+       "connect": {
+        "median": 6.27,
+        "min": 6.2,
+        "max": 6.38,
+        "runs": 5
+       },
+       "roundtrips": {
+        "median": 310.2,
+        "min": 308.36,
+        "max": 321.63,
+        "runs": 5
+       },
+       "fetch": {
+        "median": 898.79,
+        "min": 890.55,
+        "max": 918.66,
+        "runs": 5
+       },
+       "insert": {
+        "median": 82.19,
+        "min": 81.25,
+        "max": 83.94,
+        "runs": 5
+       },
+       "blob_write": {
+        "median": 523.86,
+        "min": 519.42,
+        "max": 526.83,
+        "runs": 5
+       },
+       "blob_read": {
+        "median": 365.95,
+        "min": 357.17,
+        "max": 378.96,
+        "runs": 5
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "4.0.7",
+       "wire_crypt": "Arc4",
+       "server_version": "LI-V6.3.7.3271 Firebird 4.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 5.38,
+        "min": 5.25,
+        "max": 5.46,
+        "runs": 5
+       },
+       "roundtrips": {
+        "median": 87.08,
+        "min": 83.21,
+        "max": 159.19,
+        "runs": 5
+       },
+       "fetch": {
+        "median": 1170.01,
+        "min": 1138.19,
+        "max": 1182.66,
+        "runs": 5
+       },
+       "insert": {
+        "median": 937.79,
+        "min": 925.48,
+        "max": 939.61,
+        "runs": 5
+       },
+       "blob_write": {
+        "median": 186.32,
+        "min": 183.94,
+        "max": 190.75,
+        "runs": 5
+       },
+       "blob_read": {
+        "median": 51.56,
+        "min": 49.31,
+        "max": 73.82,
+        "runs": 5
+       }
+      }
+     }
+    }
+   },
+   "bench_plain": {
+    "when": "2026-12-21T13:06:25Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": false,
+     "runs": 3,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "4.0.7",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 5.51,
+        "min": 5.46,
+        "max": 5.57,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 255.68,
+        "min": 250.68,
+        "max": 264.88,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 665.84,
+        "min": 648.51,
+        "max": 675.91,
+        "runs": 3
+       },
+       "insert": {
+        "median": 68.46,
+        "min": 68.26,
+        "max": 69.01,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 259.36,
+        "min": 258.84,
+        "max": 262.49,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 38.04,
+        "min": 35.72,
+        "max": 43.3,
+        "runs": 3
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "4.0.7",
+       "wire_crypt": null,
+       "server_version": "LI-V6.3.7.3271 Firebird 4.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 5.36,
+        "min": 5.3,
+        "max": 5.42,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 84.11,
+        "min": 80.97,
+        "max": 89.57,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 1167.17,
+        "min": 1140.62,
+        "max": 1194.33,
+        "runs": 3
+       },
+       "insert": {
+        "median": 928.58,
+        "min": 903.49,
+        "max": 941.59,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 168.4,
+        "min": 164.17,
+        "max": 176.15,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 23.36,
+        "min": 23.09,
+        "max": 24.66,
+        "runs": 3
+       }
+      }
+     }
+    }
+   },
+   "tpcc": {
+    "when": "2026-12-21T13:06:40Z",
+    "python": "3.12.16",
+    "params": {
+     "seconds": 30,
+     "warmup": 5,
+     "warehouses": 1,
+     "districts": 10,
+     "customers": 300,
+     "items": 10000,
+     "prepared": true,
+     "seed": 2026
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "seconds": 30.01,
+      "transactions": 4866,
+      "rollbacks": 28,
+      "tpm": 9728,
+      "new_orders_per_minute": 4468,
+      "tx": {
+       "new_order": {
+        "count": 2235,
+        "median": 9.84,
+        "p95": 13.47
+       },
+       "payment": {
+        "count": 2086,
+        "median": 2.26,
+        "p95": 2.64
+       },
+       "order_status": {
+        "count": 185,
+        "median": 1.17,
+        "p95": 1.44
+       },
+       "delivery": {
+        "count": 176,
+        "median": 14.92,
+        "p95": 16.13
+       },
+       "stock_level": {
+        "count": 184,
+        "median": 1.05,
+        "p95": 1.22
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "seconds": 30.0,
+      "transactions": 4262,
+      "rollbacks": 25,
+      "tpm": 8523,
+      "new_orders_per_minute": 3896,
+      "tx": {
+       "new_order": {
+        "count": 1948,
+        "median": 11.47,
+        "p95": 16.19
+       },
+       "payment": {
+        "count": 1831,
+        "median": 2.42,
+        "p95": 2.74
+       },
+       "order_status": {
+        "count": 165,
+        "median": 1.24,
+        "p95": 1.5
+       },
+       "delivery": {
+        "count": 155,
+        "median": 16.42,
+        "p95": 18.06
+       },
+       "stock_level": {
+        "count": 163,
+        "median": 1.07,
+        "p95": 1.19
+       }
+      }
+     }
+    }
+   },
+   "checks": [
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "server",
+     "status": "INFO",
+     "message": "4.0.7, ChaCha64"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "engine version",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "BIGINT parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "INT128 parameter, small value",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "INT128 parameter, 2**100",
+     "status": "FAIL",
+     "message": "stored 1267650600228229401496703205376, read 0"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "NUMERIC(38,6) parameter",
+     "status": "FAIL",
+     "message": "stored Decimal('12345678901234567890.123456'), read Decimal('-7484280360333.952320')"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "DECFLOAT(34) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "BOOLEAN parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "DATE and TIMESTAMP parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "VARCHAR UTF8 parameter, non-ASCII",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "text BLOB parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "binary BLOB parameter, ASCII bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "binary BLOB parameter, any bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "VARCHAR OCTETS parameter, any bytes",
+     "status": "FAIL",
+     "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 2: invalid start byte"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "TIMESTAMP WITH TIME ZONE read",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read VARCHAR CHARACTER SET NONE, UTF8 connection",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read a system table text column",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read RDB$CONSTRAINT_TYPE",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "temporary BLOB: cast(... as blob)",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "executemany, 2,000 rows",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "Firebird 6 schemas: table and procedure in a schema",
+     "status": "FAIL",
+     "message": "OperationalError: Dynamic SQL Error SQL error code = -104 Token unknown - line 1, column 15 app"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "monitoring tables",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "server",
+     "status": "INFO",
+     "message": "4.0.7, Arc4"
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "engine version",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "BIGINT parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "INT128 parameter, small value",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "INT128 parameter, 2**100",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "NUMERIC(38,6) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "DECFLOAT(34) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "BOOLEAN parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "DATE and TIMESTAMP parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "VARCHAR UTF8 parameter, non-ASCII",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "text BLOB parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "binary BLOB parameter, ASCII bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "binary BLOB parameter, any bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "VARCHAR OCTETS parameter, any bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "TIMESTAMP WITH TIME ZONE read",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read VARCHAR CHARACTER SET NONE, UTF8 connection",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read a system table text column",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read RDB$CONSTRAINT_TYPE",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "temporary BLOB: cast(... as blob)",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "executemany, 2,000 rows",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "Firebird 6 schemas: table and procedure in a schema",
+     "status": "FAIL",
+     "message": "DatabaseError: Dynamic SQL Error -SQL error code = -104 -Token unknown - line 1, column 15 -app"
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "monitoring tables",
+     "status": "PASS",
+     "message": ""
+    }
+   ]
+  },
+  "5": {
+   "bench": {
+    "when": "2026-12-21T13:07:53Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": true,
+     "runs": 5,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "5.0.4",
+       "wire_crypt": "ChaCha64"
+      },
+      "tests": {
+       "connect": {
+        "median": 6.34,
+        "min": 6.29,
+        "max": 6.55,
+        "runs": 5
+       },
+       "roundtrips": {
+        "median": 285.14,
+        "min": 280.87,
+        "max": 293.11,
+        "runs": 5
+       },
+       "fetch": {
+        "median": 932.32,
+        "min": 899.66,
+        "max": 953.82,
+        "runs": 5
+       },
+       "insert": {
+        "median": 82.51,
+        "min": 79.69,
+        "max": 83.67,
+        "runs": 5
+       },
+       "blob_write": {
+        "median": 557.2,
+        "min": 549.6,
+        "max": 565.49,
+        "runs": 5
+       },
+       "blob_read": {
+        "median": 375.79,
+        "min": 371.94,
+        "max": 380.43,
+        "runs": 5
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "5.0.4",
+       "wire_crypt": "Arc4",
+       "server_version": "LI-V6.3.4.1812 Firebird 5.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 5.13,
+        "min": 5.11,
+        "max": 5.34,
+        "runs": 5
+       },
+       "roundtrips": {
+        "median": 89.29,
+        "min": 81.53,
+        "max": 93.49,
+        "runs": 5
+       },
+       "fetch": {
+        "median": 1172.36,
+        "min": 1160.63,
+        "max": 1194.78,
+        "runs": 5
+       },
+       "insert": {
+        "median": 945.63,
+        "min": 930.29,
+        "max": 955.77,
+        "runs": 5
+       },
+       "blob_write": {
+        "median": 178.03,
+        "min": 176.77,
+        "max": 182.81,
+        "runs": 5
+       },
+       "blob_read": {
+        "median": 52.71,
+        "min": 49.95,
+        "max": 52.75,
+        "runs": 5
+       }
+      }
+     }
+    }
+   },
+   "bench_plain": {
+    "when": "2026-12-21T13:08:22Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": false,
+     "runs": 3,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "5.0.4",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 5.52,
+        "min": 5.5,
+        "max": 5.74,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 254.09,
+        "min": 251.65,
+        "max": 258.93,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 682.97,
+        "min": 641.77,
+        "max": 685.22,
+        "runs": 3
+       },
+       "insert": {
+        "median": 68.08,
+        "min": 67.38,
+        "max": 68.34,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 240.79,
+        "min": 237.61,
+        "max": 248.2,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 44.77,
+        "min": 41.41,
+        "max": 45.46,
+        "runs": 3
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "5.0.4",
+       "wire_crypt": null,
+       "server_version": "LI-V6.3.4.1812 Firebird 5.0"
+      },
+      "tests": {
+       "connect": {
+        "median": 4.82,
+        "min": 4.74,
+        "max": 4.93,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 82.02,
+        "min": 81.47,
+        "max": 85.01,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 1183.7,
+        "min": 1180.46,
+        "max": 1193.71,
+        "runs": 3
+       },
+       "insert": {
+        "median": 943.78,
+        "min": 941.2,
+        "max": 946.27,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 165.05,
+        "min": 160.82,
+        "max": 169.13,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 32.81,
+        "min": 32.79,
+        "max": 33.21,
+        "runs": 3
+       }
+      }
+     }
+    }
+   },
+   "tpcc": {
+    "when": "2026-12-21T13:08:38Z",
+    "python": "3.12.16",
+    "params": {
+     "seconds": 30,
+     "warmup": 5,
+     "warehouses": 1,
+     "districts": 10,
+     "customers": 300,
+     "items": 10000,
+     "prepared": true,
+     "seed": 2026
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "seconds": 30.01,
+      "transactions": 4780,
+      "rollbacks": 27,
+      "tpm": 9557,
+      "new_orders_per_minute": 4389,
+      "tx": {
+       "new_order": {
+        "count": 2195,
+        "median": 9.97,
+        "p95": 13.8
+       },
+       "payment": {
+        "count": 2046,
+        "median": 2.3,
+        "p95": 2.67
+       },
+       "order_status": {
+        "count": 182,
+        "median": 1.18,
+        "p95": 1.49
+       },
+       "delivery": {
+        "count": 173,
+        "median": 15.19,
+        "p95": 16.56
+       },
+       "stock_level": {
+        "count": 184,
+        "median": 1.07,
+        "p95": 1.26
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "seconds": 30.01,
+      "transactions": 4283,
+      "rollbacks": 25,
+      "tpm": 8564,
+      "new_orders_per_minute": 3915,
+      "tx": {
+       "new_order": {
+        "count": 1958,
+        "median": 11.44,
+        "p95": 16.06
+       },
+       "payment": {
+        "count": 1841,
+        "median": 2.39,
+        "p95": 2.76
+       },
+       "order_status": {
+        "count": 165,
+        "median": 1.2,
+        "p95": 1.41
+       },
+       "delivery": {
+        "count": 156,
+        "median": 16.34,
+        "p95": 17.92
+       },
+       "stock_level": {
+        "count": 163,
+        "median": 1.04,
+        "p95": 1.2
+       }
+      }
+     }
+    }
+   },
+   "checks": [
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "server",
+     "status": "INFO",
+     "message": "5.0.4, ChaCha64"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "engine version",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "BIGINT parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "INT128 parameter, small value",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "INT128 parameter, 2**100",
+     "status": "FAIL",
+     "message": "stored 1267650600228229401496703205376, read 0"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "NUMERIC(38,6) parameter",
+     "status": "FAIL",
+     "message": "stored Decimal('12345678901234567890.123456'), read Decimal('-7484280360333.952320')"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "DECFLOAT(34) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "BOOLEAN parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "DATE and TIMESTAMP parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "VARCHAR UTF8 parameter, non-ASCII",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "text BLOB parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "binary BLOB parameter, ASCII bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "binary BLOB parameter, any bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "VARCHAR OCTETS parameter, any bytes",
+     "status": "FAIL",
+     "message": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 2: invalid start byte"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "TIMESTAMP WITH TIME ZONE read",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read VARCHAR CHARACTER SET NONE, UTF8 connection",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read a system table text column",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read RDB$CONSTRAINT_TYPE",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "temporary BLOB: cast(... as blob)",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "executemany, 2,000 rows",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "Firebird 6 schemas: table and procedure in a schema",
+     "status": "FAIL",
+     "message": "OperationalError: Dynamic SQL Error SQL error code = -104 Token unknown - line 1, column 15 app"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "monitoring tables",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "server",
+     "status": "INFO",
+     "message": "5.0.4, Arc4"
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "engine version",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "BIGINT parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "INT128 parameter, small value",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "INT128 parameter, 2**100",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "NUMERIC(38,6) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "DECFLOAT(34) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "BOOLEAN parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "DATE and TIMESTAMP parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "VARCHAR UTF8 parameter, non-ASCII",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "text BLOB parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "binary BLOB parameter, ASCII bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "binary BLOB parameter, any bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "VARCHAR OCTETS parameter, any bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "TIMESTAMP WITH TIME ZONE read",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read VARCHAR CHARACTER SET NONE, UTF8 connection",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read a system table text column",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read RDB$CONSTRAINT_TYPE",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "temporary BLOB: cast(... as blob)",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "executemany, 2,000 rows",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "Firebird 6 schemas: table and procedure in a schema",
+     "status": "FAIL",
+     "message": "DatabaseError: Dynamic SQL Error -SQL error code = -104 -Token unknown - line 1, column 15 -app"
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "monitoring tables",
+     "status": "PASS",
+     "message": ""
+    }
+   ]
+  },
+  "6-snapshot": {
+   "bench": {
+    "when": "2026-12-21T13:09:56Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": true,
+     "runs": 5,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "6.0.0",
+       "wire_crypt": "ChaCha64"
+      },
+      "tests": {
+       "connect": {
+        "median": 5.18,
+        "min": 5.08,
+        "max": 6.08,
+        "runs": 5
+       },
+       "roundtrips": {
+        "median": 287.5,
+        "min": 281.5,
+        "max": 292.86,
+        "runs": 5
+       },
+       "fetch": {
+        "median": 901.57,
+        "min": 862.94,
+        "max": 931.12,
+        "runs": 5
+       },
+       "insert": {
+        "median": 90.62,
+        "min": 88.39,
+        "max": 91.21,
+        "runs": 5
+       },
+       "blob_write": {
+        "median": 668.58,
+        "min": 660.08,
+        "max": 678.37,
+        "runs": 5
+       },
+       "blob_read": {
+        "median": 363.22,
+        "min": 361.7,
+        "max": 380.39,
+        "runs": 5
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "6.0.0",
+       "wire_crypt": "Arc4",
+       "server_version": "LI-T6.3.0.2610 Firebird 6.0 ab8ca77"
+      },
+      "tests": {
+       "connect": {
+        "median": 4.21,
+        "min": 4.1,
+        "max": 4.36,
+        "runs": 5
+       },
+       "roundtrips": {
+        "median": 81.91,
+        "min": 78.99,
+        "max": 85.38,
+        "runs": 5
+       },
+       "fetch": {
+        "median": 1120.79,
+        "min": 1098.23,
+        "max": 1149.49,
+        "runs": 5
+       },
+       "insert": {
+        "median": 923.55,
+        "min": 913.75,
+        "max": 938.09,
+        "runs": 5
+       },
+       "blob_write": {
+        "median": 405.0,
+        "min": 403.15,
+        "max": 434.35,
+        "runs": 5
+       },
+       "blob_read": {
+        "median": 51.81,
+        "min": 47.14,
+        "max": 53.68,
+        "runs": 5
+       }
+      }
+     }
+    }
+   },
+   "bench_plain": {
+    "when": "2026-12-21T13:10:26Z",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "params": {
+     "crypt": false,
+     "runs": 3,
+     "warmup": 1,
+     "rows": 100000,
+     "inserts": 5000,
+     "roundtrips": 1000,
+     "blob_mb": 10
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "info": {
+       "engine": "6.0.0",
+       "wire_crypt": null
+      },
+      "tests": {
+       "connect": {
+        "median": 4.71,
+        "min": 4.6,
+        "max": 4.78,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 241.6,
+        "min": 239.82,
+        "max": 249.42,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 636.49,
+        "min": 627.41,
+        "max": 705.63,
+        "runs": 3
+       },
+       "insert": {
+        "median": 72.88,
+        "min": 72.09,
+        "max": 73.99,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 312.12,
+        "min": 306.46,
+        "max": 319.11,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 33.58,
+        "min": 32.36,
+        "max": 39.04,
+        "runs": 3
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "info": {
+       "engine": "6.0.0",
+       "wire_crypt": null,
+       "server_version": "LI-T6.3.0.2610 Firebird 6.0 ab8ca77"
+      },
+      "tests": {
+       "connect": {
+        "median": 4.14,
+        "min": 4.06,
+        "max": 4.22,
+        "runs": 3
+       },
+       "roundtrips": {
+        "median": 83.48,
+        "min": 79.77,
+        "max": 88.48,
+        "runs": 3
+       },
+       "fetch": {
+        "median": 1134.06,
+        "min": 1122.76,
+        "max": 1148.14,
+        "runs": 3
+       },
+       "insert": {
+        "median": 918.62,
+        "min": 916.58,
+        "max": 926.2,
+        "runs": 3
+       },
+       "blob_write": {
+        "median": 342.59,
+        "min": 337.45,
+        "max": 352.07,
+        "runs": 3
+       },
+       "blob_read": {
+        "median": 24.79,
+        "min": 24.14,
+        "max": 24.91,
+        "runs": 3
+       }
+      }
+     }
+    }
+   },
+   "tpcc": {
+    "when": "2026-12-21T13:10:43Z",
+    "python": "3.12.16",
+    "params": {
+     "seconds": 30,
+     "warmup": 5,
+     "warehouses": 1,
+     "districts": 10,
+     "customers": 300,
+     "items": 10000,
+     "prepared": true,
+     "seed": 2026
+    },
+    "drivers": {
+     "firebirdsql": {
+      "version": "1.5.1",
+      "seconds": 30.01,
+      "transactions": 4828,
+      "rollbacks": 28,
+      "tpm": 9653,
+      "new_orders_per_minute": 4431,
+      "tx": {
+       "new_order": {
+        "count": 2216,
+        "median": 9.92,
+        "p95": 13.71
+       },
+       "payment": {
+        "count": 2068,
+        "median": 2.3,
+        "p95": 2.67
+       },
+       "order_status": {
+        "count": 184,
+        "median": 1.19,
+        "p95": 1.45
+       },
+       "delivery": {
+        "count": 175,
+        "median": 14.82,
+        "p95": 16.08
+       },
+       "stock_level": {
+        "count": 185,
+        "median": 1.02,
+        "p95": 1.22
+       }
+      }
+     },
+     "firebird-driver": {
+      "version": "2.1.2",
+      "seconds": 30.0,
+      "transactions": 4275,
+      "rollbacks": 25,
+      "tpm": 8549,
+      "new_orders_per_minute": 3906,
+      "tx": {
+       "new_order": {
+        "count": 1953,
+        "median": 11.25,
+        "p95": 15.98
+       },
+       "payment": {
+        "count": 1839,
+        "median": 2.39,
+        "p95": 2.75
+       },
+       "order_status": {
+        "count": 165,
+        "median": 1.18,
+        "p95": 1.47
+       },
+       "delivery": {
+        "count": 155,
+        "median": 16.13,
+        "p95": 17.29
+       },
+       "stock_level": {
+        "count": 163,
+        "median": 1.05,
+        "p95": 1.14
+       }
+      }
+     }
+    }
+   },
+   "checks": [
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "server",
+     "status": "INFO",
+     "message": "6.0.0, ChaCha64"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "engine version",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "BIGINT parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "INT128 parameter, small value",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "INT128 parameter, 2**100",
+     "status": "FAIL",
+     "message": "stored 1267650600228229401496703205376, read 0"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "NUMERIC(38,6) parameter",
+     "status": "FAIL",
+     "message": "stored Decimal('12345678901234567890.123456'), read Decimal('-7484280360333.952320')"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "DECFLOAT(34) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "BOOLEAN parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "DATE and TIMESTAMP parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "VARCHAR UTF8 parameter, non-ASCII",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "text BLOB parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "binary BLOB parameter, ASCII bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "binary BLOB parameter, any bytes",
+     "status": "FAIL",
+     "message": "OperationalError: Malformed string"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "VARCHAR OCTETS parameter, any bytes",
+     "status": "FAIL",
+     "message": "OperationalError: Malformed string"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "TIMESTAMP WITH TIME ZONE read",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read VARCHAR CHARACTER SET NONE, UTF8 connection",
+     "status": "FAIL",
+     "message": "DataError: arithmetic exception, numeric overflow, or string truncation string right truncation expected length 10, actual 15"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read a system table text column",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "read RDB$CONSTRAINT_TYPE",
+     "status": "FAIL",
+     "message": "DataError: arithmetic exception, numeric overflow, or string truncation string right truncation expected length 2, actual 11"
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "temporary BLOB: cast(... as blob)",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "executemany, 2,000 rows",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "Firebird 6 schemas: table and procedure in a schema",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebirdsql",
+     "version": "1.5.1",
+     "check": "monitoring tables",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "server",
+     "status": "INFO",
+     "message": "6.0.0, Arc4"
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "engine version",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "BIGINT parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "INT128 parameter, small value",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "INT128 parameter, 2**100",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "NUMERIC(38,6) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "DECFLOAT(34) parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "BOOLEAN parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "DATE and TIMESTAMP parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "VARCHAR UTF8 parameter, non-ASCII",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "text BLOB parameter",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "binary BLOB parameter, ASCII bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "binary BLOB parameter, any bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "VARCHAR OCTETS parameter, any bytes",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "TIMESTAMP WITH TIME ZONE read",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read VARCHAR CHARACTER SET NONE, UTF8 connection",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read a system table text column",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "read RDB$CONSTRAINT_TYPE",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "temporary BLOB: cast(... as blob)",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "executemany, 2,000 rows",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "Firebird 6 schemas: table and procedure in a schema",
+     "status": "PASS",
+     "message": ""
+    },
+    {
+     "driver": "firebird-driver",
+     "version": "2.1.2",
+     "check": "monitoring tables",
+     "status": "PASS",
+     "message": ""
+    }
+   ]
+  }
+ }
+}
